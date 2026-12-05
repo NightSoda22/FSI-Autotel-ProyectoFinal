@@ -1,20 +1,35 @@
+
+import java.io.File;
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 /**
  *
  * @author alber
  */
 public class FEmpleados extends javax.swing.JFrame {
 
-    /**
-     * Creates new form FEmpleados
-     */
+    Conexion2 cnx = new Conexion2();
+    String todo = "SELECT * FROM empleados";
+    byte[] fotoEmpleado = null;
+
     public FEmpleados() {
         initComponents();
+        setLocationRelativeTo(this);
+
+        if (cnx.conectar("127.0.0.1", "autotel", "root", "") == 0) {
+            JOptionPane.showMessageDialog(this, "Sin conexión. La ventana se cerrará...");
+            System.exit(0);
+        } else {
+            cnx.entablar(todo, TEmpleados);
+        }
     }
 
     /**
@@ -30,37 +45,37 @@ public class FEmpleados extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jToolBar1 = new javax.swing.JToolBar();
-        BEntrar = new javax.swing.JButton();
+        BNuevo = new javax.swing.JButton();
         jSeparator1 = new javax.swing.JToolBar.Separator();
-        BEntrar1 = new javax.swing.JButton();
+        BAgregar = new javax.swing.JButton();
         jSeparator2 = new javax.swing.JToolBar.Separator();
-        BEntrar2 = new javax.swing.JButton();
+        BActualizar = new javax.swing.JButton();
         jSeparator3 = new javax.swing.JToolBar.Separator();
-        BEntrar3 = new javax.swing.JButton();
+        BBorrar = new javax.swing.JButton();
         jSeparator4 = new javax.swing.JToolBar.Separator();
-        jTextField5 = new javax.swing.JTextField();
-        BEntrar4 = new javax.swing.JButton();
+        TFFiltro = new javax.swing.JTextField();
+        BFiltro = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        TEmpleados = new javax.swing.JTable();
         jLabel3 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        TFCurp = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        CBSexo = new javax.swing.JComboBox<>();
         jLabel5 = new javax.swing.JLabel();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        CBRol = new javax.swing.JComboBox<>();
         jLabel6 = new javax.swing.JLabel();
-        jComboBox3 = new javax.swing.JComboBox<>();
+        CBEstado = new javax.swing.JComboBox<>();
         jLabel7 = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
+        TFNip = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
+        TFNombre = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
-        jSpinner1 = new javax.swing.JSpinner();
         jLabel10 = new javax.swing.JLabel();
-        jComboBox4 = new javax.swing.JComboBox<>();
+        CBTurno = new javax.swing.JComboBox<>();
         jLabel11 = new javax.swing.JLabel();
-        jTextField4 = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
+        TFNomUsr = new javax.swing.JTextField();
+        LFoto = new javax.swing.JLabel();
+        TFFecha_nac = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -88,53 +103,80 @@ public class FEmpleados extends javax.swing.JFrame {
 
         jToolBar1.setRollover(true);
 
-        BEntrar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        BEntrar.setText("NUEVO");
-        BEntrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        jToolBar1.add(BEntrar);
+        BNuevo.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BNuevo.setText("NUEVO");
+        BNuevo.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BNuevo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BNuevoActionPerformed(evt);
+            }
+        });
+        jToolBar1.add(BNuevo);
         jToolBar1.add(jSeparator1);
 
-        BEntrar1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        BEntrar1.setText("AGREGAR");
-        BEntrar1.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        BEntrar1.setFocusable(false);
-        BEntrar1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        BEntrar1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        jToolBar1.add(BEntrar1);
+        BAgregar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BAgregar.setText("AGREGAR");
+        BAgregar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BAgregar.setFocusable(false);
+        BAgregar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BAgregar.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BAgregar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BAgregarActionPerformed(evt);
+            }
+        });
+        jToolBar1.add(BAgregar);
         jToolBar1.add(jSeparator2);
 
-        BEntrar2.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        BEntrar2.setText("ACTUALIZAR");
-        BEntrar2.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        BEntrar2.setFocusable(false);
-        BEntrar2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        BEntrar2.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        jToolBar1.add(BEntrar2);
+        BActualizar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BActualizar.setText("ACTUALIZAR");
+        BActualizar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BActualizar.setFocusable(false);
+        BActualizar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BActualizar.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BActualizarActionPerformed(evt);
+            }
+        });
+        jToolBar1.add(BActualizar);
         jToolBar1.add(jSeparator3);
 
-        BEntrar3.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        BEntrar3.setText("BORRAR");
-        BEntrar3.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        BEntrar3.setFocusable(false);
-        BEntrar3.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        BEntrar3.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        jToolBar1.add(BEntrar3);
+        BBorrar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BBorrar.setText("BORRAR");
+        BBorrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BBorrar.setFocusable(false);
+        BBorrar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BBorrar.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BBorrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BBorrarActionPerformed(evt);
+            }
+        });
+        jToolBar1.add(BBorrar);
         jToolBar1.add(jSeparator4);
 
-        jTextField5.setMaximumSize(new java.awt.Dimension(200, 35));
-        jToolBar1.add(jTextField5);
+        TFFiltro.setMaximumSize(new java.awt.Dimension(190, 35));
+        TFFiltro.setMinimumSize(new java.awt.Dimension(190, 35));
+        TFFiltro.setPreferredSize(new java.awt.Dimension(190, 35));
+        jToolBar1.add(TFFiltro);
 
-        BEntrar4.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        BEntrar4.setText("FILTRAR");
-        BEntrar4.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        BEntrar4.setFocusable(false);
-        BEntrar4.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        BEntrar4.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        jToolBar1.add(BEntrar4);
+        BFiltro.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BFiltro.setText("FILTRAR");
+        BFiltro.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BFiltro.setFocusable(false);
+        BFiltro.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BFiltro.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BFiltro.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BFiltroActionPerformed(evt);
+            }
+        });
+        jToolBar1.add(BFiltro);
 
         jPanel2.add(jToolBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 460, 866, 55));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        TEmpleados.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -145,67 +187,77 @@ public class FEmpleados extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        TEmpleados.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                TEmpleadosMousePressed(evt);
+            }
+        });
+        jScrollPane1.setViewportView(TEmpleados);
 
         jPanel2.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 866, 265));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel3.setText("CURP:");
         jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 291, -1, -1));
-        jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(107, 297, 179, -1));
+        jPanel2.add(TFCurp, new org.netbeans.lib.awtextra.AbsoluteConstraints(107, 297, 179, -1));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel4.setText("SEXO:");
         jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 323, -1, -1));
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel2.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(107, 323, 126, 25));
+        CBSexo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Masculino", "Femenino", "Otro" }));
+        jPanel2.add(CBSexo, new org.netbeans.lib.awtextra.AbsoluteConstraints(107, 323, 126, 25));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel5.setText("ROL:");
         jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 354, -1, -1));
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel2.add(jComboBox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(107, 354, 126, 25));
+        CBRol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Recepcionista", "Empleado" }));
+        jPanel2.add(CBRol, new org.netbeans.lib.awtextra.AbsoluteConstraints(107, 354, 126, 25));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel6.setText("ESTADO:");
         jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 385, -1, 26));
 
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel2.add(jComboBox3, new org.netbeans.lib.awtextra.AbsoluteConstraints(106, 385, 126, 26));
+        CBEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Activo", "Inactivo" }));
+        jPanel2.add(CBEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(106, 385, 126, 26));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel7.setText("NIP:");
         jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 410, -1, 38));
-        jPanel2.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(106, 417, 126, -1));
+        jPanel2.add(TFNip, new org.netbeans.lib.awtextra.AbsoluteConstraints(106, 417, 126, -1));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel8.setText("NOMBRE:");
         jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(319, 291, -1, -1));
-        jPanel2.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(423, 297, 179, -1));
+        jPanel2.add(TFNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(423, 297, 179, -1));
 
         jLabel9.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel9.setText("NACIMIENTO:");
         jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(319, 323, -1, -1));
-        jPanel2.add(jSpinner1, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 324, 142, -1));
 
         jLabel10.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel10.setText("TURNO:");
-        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 350, -1, -1));
+        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 360, -1, -1));
 
-        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        jPanel2.add(jComboBox4, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 354, 142, 25));
+        CBTurno.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Matutino", "Vespertino" }));
+        jPanel2.add(CBTurno, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 360, 142, 25));
 
         jLabel11.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel11.setText("USUARIO:");
         jPanel2.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(319, 385, -1, -1));
-        jPanel2.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(425, 391, 177, -1));
+        jPanel2.add(TFNomUsr, new org.netbeans.lib.awtextra.AbsoluteConstraints(425, 391, 177, -1));
 
-        jLabel1.setBackground(new java.awt.Color(148, 161, 149));
-        jLabel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "FOTO:", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI Black", 0, 13))); // NOI18N
-        jLabel1.setOpaque(true);
-        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 290, 173, 149));
+        LFoto.setBackground(new java.awt.Color(148, 161, 149));
+        LFoto.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "FOTO:", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI Black", 0, 13))); // NOI18N
+        LFoto.setOpaque(true);
+        LFoto.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                LFotoMousePressed(evt);
+            }
+        });
+        jPanel2.add(LFoto, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 290, 173, 149));
+        jPanel2.add(TFFecha_nac, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 330, 140, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -219,11 +271,164 @@ public class FEmpleados extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 529, Short.MAX_VALUE))
+                .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void BAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BAgregarActionPerformed
+        String curp = TFCurp.getText();
+        String nombre = TFNombre.getText();
+        String sexo = CBSexo.getSelectedItem().toString();
+        String fecha_nac = TFFecha_nac.getText();
+        String rol = CBRol.getSelectedItem().toString();
+        String turno = CBTurno.getSelectedItem().toString();
+        String estado = CBEstado.getSelectedItem().toString();
+        String usr_emp = TFNomUsr.getText();
+        String nip = TFNip.getText();
+
+        Empleado ee = new Empleado(
+                curp,
+                nombre,
+                sexo,
+                fecha_nac,
+                rol,
+                turno,
+                estado,
+                usr_emp,
+                nip,
+                null
+        );
+
+        if (ee.insertar(cnx.con) == 1) {
+            cnx.entablar(Empleado.todos, TEmpleados);
+            JOptionPane.showMessageDialog(this, "Datos del empleado registrados correctamente");
+        } else {
+            JOptionPane.showMessageDialog(this, "No se pudo registrar los datos del empleado");
+        }
+    }//GEN-LAST:event_BAgregarActionPerformed
+
+    private void BActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BActualizarActionPerformed
+        String curp = TFCurp.getText();
+        String nombre = TFNombre.getText();
+        String sexo = CBSexo.getSelectedItem().toString();
+        String fecha_nac = TFFecha_nac.getText();
+        String rol = CBRol.getSelectedItem().toString();
+        String turno = CBTurno.getSelectedItem().toString();
+        String estado = CBEstado.getSelectedItem().toString();
+        String usr_emp = TFNomUsr.getText();
+        String nip = TFNip.getText();
+
+        Empleado ee = new Empleado(
+                curp,
+                nombre,
+                sexo,
+                fecha_nac,
+                rol,
+                turno,
+                estado,
+                usr_emp,
+                nip,
+                null
+        );
+
+        if (ee.actualizar(cnx.con) == 1) {
+            cnx.entablar(Empleado.todos, TEmpleados);
+            JOptionPane.showMessageDialog(this, "Datos del empleado actualizados correctamente");
+        } else {
+            JOptionPane.showMessageDialog(this, "No se pudo actualizar los datos del empleado");
+        }
+    }//GEN-LAST:event_BActualizarActionPerformed
+
+    private void TEmpleadosMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TEmpleadosMousePressed
+        int ren = TEmpleados.getSelectedRow();
+        DefaultTableModel modelo = (DefaultTableModel) TEmpleados.getModel();
+
+        if (ren >= 0) {
+            TFCurp.setText(modelo.getValueAt(ren, 0).toString());
+            TFNombre.setText(modelo.getValueAt(ren, 1).toString());
+            CBSexo.setSelectedItem(modelo.getValueAt(ren, 2).toString());
+            TFFecha_nac.setText(modelo.getValueAt(ren, 3).toString());
+            CBRol.setSelectedItem(modelo.getValueAt(ren, 4).toString());
+            CBTurno.setSelectedItem(modelo.getValueAt(ren, 5).toString());
+            CBEstado.setSelectedItem(modelo.getValueAt(ren, 6).toString());
+            TFNomUsr.setText(modelo.getValueAt(ren, 7).toString());
+            TFNip.setText(modelo.getValueAt(ren, 8).toString());
+        }
+    }//GEN-LAST:event_TEmpleadosMousePressed
+
+    private void BBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BBorrarActionPerformed
+        String curp = TFCurp.getText();
+        String nombre = TFNombre.getText();
+        String sexo = CBSexo.getSelectedItem().toString();
+        String fecha_nac = TFFecha_nac.getText();
+        String rol = CBRol.getSelectedItem().toString();
+        String turno = CBTurno.getSelectedItem().toString();
+        String estado = CBEstado.getSelectedItem().toString();
+        String usr_emp = TFNomUsr.getText();
+        String nip = TFNip.getText();
+
+        Empleado ee = new Empleado(
+                curp,
+                nombre,
+                sexo,
+                fecha_nac,
+                rol,
+                turno,
+                estado,
+                usr_emp,
+                nip,
+                null
+        );
+
+        if (ee.borrar(cnx.con) == 1) {
+            cnx.entablar(Empleado.todos, TEmpleados);
+            JOptionPane.showMessageDialog(this, "Datos del empleado eliminados correctamente");
+        } else {
+            JOptionPane.showMessageDialog(this, "No se pudo borrar los datos del empleado");
+        }
+    }//GEN-LAST:event_BBorrarActionPerformed
+
+    private void LFotoMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LFotoMousePressed
+        JFileChooser selector = new JFileChooser();
+        selector.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Imágenes", "jpg", "jpeg", "png"));
+
+        if (selector.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            try {
+                java.io.File archivo = selector.getSelectedFile();
+                fotoEmpleado = java.nio.file.Files.readAllBytes(archivo.toPath());
+
+                javax.swing.ImageIcon imagen = new javax.swing.ImageIcon(fotoEmpleado);
+                java.awt.Image imagenAjustada = imagen.getImage().getScaledInstance(LFoto.getWidth(), LFoto.getHeight(), java.awt.Image.SCALE_SMOOTH);
+                LFoto.setIcon(new javax.swing.ImageIcon(imagenAjustada));
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "No se pudo cargar la imagen");
+            }
+        }
+    }//GEN-LAST:event_LFotoMousePressed
+
+    private void BNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BNuevoActionPerformed
+
+        TFCurp.setText("");
+        TFNombre.setText("");
+        CBSexo.setSelectedItem("Otro");
+        TFFecha_nac.setText("");
+        CBRol.setSelectedItem("Empleado");
+        CBTurno.setSelectedItem("Matutino");
+        CBEstado.setSelectedItem("Activo");
+        TFNomUsr.setText("");
+        TFNip.setText("");
+        LFoto.setIcon(null);
+
+        cnx.entablar(todo, TEmpleados);
+    }//GEN-LAST:event_BNuevoActionPerformed
+
+    private void BFiltroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BFiltroActionPerformed
+        String usuario = TFFiltro.getText().trim();
+        String nom_usr = "SELECT curp_emp, nombre_emp, sexo_emp, fecha_nac_emp, rol_emp, turno_emp, estado_emp, usr_emp FROM empleados WHERE usr_emp = '" + usuario + "'";
+        cnx.entablar(nom_usr, TEmpleados);
+    }//GEN-LAST:event_BFiltroActionPerformed
 
     /**
      * @param args the command line arguments
@@ -261,16 +466,23 @@ public class FEmpleados extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton BEntrar;
-    private javax.swing.JButton BEntrar1;
-    private javax.swing.JButton BEntrar2;
-    private javax.swing.JButton BEntrar3;
-    private javax.swing.JButton BEntrar4;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JComboBox<String> jComboBox2;
-    private javax.swing.JComboBox<String> jComboBox3;
-    private javax.swing.JComboBox<String> jComboBox4;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton BActualizar;
+    private javax.swing.JButton BAgregar;
+    private javax.swing.JButton BBorrar;
+    private javax.swing.JButton BFiltro;
+    private javax.swing.JButton BNuevo;
+    private javax.swing.JComboBox<String> CBEstado;
+    private javax.swing.JComboBox<String> CBRol;
+    private javax.swing.JComboBox<String> CBSexo;
+    private javax.swing.JComboBox<String> CBTurno;
+    private javax.swing.JLabel LFoto;
+    private javax.swing.JTable TEmpleados;
+    private javax.swing.JTextField TFCurp;
+    private javax.swing.JTextField TFFecha_nac;
+    private javax.swing.JTextField TFFiltro;
+    private javax.swing.JTextField TFNip;
+    private javax.swing.JTextField TFNomUsr;
+    private javax.swing.JTextField TFNombre;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel2;
@@ -288,13 +500,6 @@ public class FEmpleados extends javax.swing.JFrame {
     private javax.swing.JToolBar.Separator jSeparator2;
     private javax.swing.JToolBar.Separator jSeparator3;
     private javax.swing.JToolBar.Separator jSeparator4;
-    private javax.swing.JSpinner jSpinner1;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
-    private javax.swing.JTextField jTextField5;
     private javax.swing.JToolBar jToolBar1;
     // End of variables declaration//GEN-END:variables
 }

@@ -1,20 +1,27 @@
+
+import javax.swing.JOptionPane;
+
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 /**
  *
  * @author alber
  */
 public class FGerente extends javax.swing.JFrame {
 
-    /**
-     * Creates new form FGerente
-     */
+    Conexion2 cnx = new Conexion2();
+
     public FGerente() {
         initComponents();
+        setLocationRelativeTo(this);
+
+        if (cnx.conectar("127.0.0.1", "autotel", "root", "") == 0) {
+            JOptionPane.showMessageDialog(this, "Sin conexión. La ventana se cerrará...");
+            System.exit(0);
+        }
     }
 
     /**
@@ -29,8 +36,8 @@ public class FGerente extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jPanel8 = new javax.swing.JPanel();
-        BSalir6 = new javax.swing.JButton();
-        BSalir7 = new javax.swing.JButton();
+        BEmpleados = new javax.swing.JButton();
+        BIngresos = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -55,13 +62,23 @@ public class FGerente extends javax.swing.JFrame {
 
         jPanel8.setBackground(new java.awt.Color(223, 235, 227));
 
-        BSalir6.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        BSalir6.setText("SALIR");
-        BSalir6.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, new java.awt.Color(197, 228, 197), null, null));
+        BEmpleados.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BEmpleados.setText("EMPLEADOS");
+        BEmpleados.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, new java.awt.Color(197, 228, 197), null, null));
+        BEmpleados.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BEmpleadosActionPerformed(evt);
+            }
+        });
 
-        BSalir7.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        BSalir7.setText("SALIR");
-        BSalir7.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, new java.awt.Color(197, 228, 197), null, null));
+        BIngresos.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BIngresos.setText("INGRESOS");
+        BIngresos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, new java.awt.Color(197, 228, 197), null, null));
+        BIngresos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BIngresosActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
@@ -69,9 +86,9 @@ public class FGerente extends javax.swing.JFrame {
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel8Layout.createSequentialGroup()
                 .addGap(64, 64, 64)
-                .addComponent(BSalir6, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BEmpleados, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
-                .addComponent(BSalir7, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(BIngresos, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(65, 65, 65))
         );
         jPanel8Layout.setVerticalGroup(
@@ -79,8 +96,8 @@ public class FGerente extends javax.swing.JFrame {
             .addGroup(jPanel8Layout.createSequentialGroup()
                 .addGap(125, 125, 125)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(BSalir6, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(BSalir7, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(BEmpleados, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(BIngresos, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(163, Short.MAX_VALUE))
         );
 
@@ -101,6 +118,20 @@ public class FGerente extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void BEmpleadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BEmpleadosActionPerformed
+        FEmpleados fe = new FEmpleados();
+        fe.setVisible(true);
+        cnx.desconectar();
+        this.dispose();
+    }//GEN-LAST:event_BEmpleadosActionPerformed
+
+    private void BIngresosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BIngresosActionPerformed
+        FIngresos fi = new FIngresos();
+        fi.setVisible(true);
+        cnx.desconectar();
+        this.dispose();
+    }//GEN-LAST:event_BIngresosActionPerformed
 
     /**
      * @param args the command line arguments
@@ -138,52 +169,10 @@ public class FGerente extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton BEntrar;
-    private javax.swing.JButton BEntrar1;
-    private javax.swing.JButton BEntrar2;
-    private javax.swing.JButton BEntrar3;
-    private javax.swing.JButton BEntrar4;
-    private javax.swing.JButton BEntrar5;
-    private javax.swing.JButton BSalir;
-    private javax.swing.JButton BSalir1;
-    private javax.swing.JButton BSalir2;
-    private javax.swing.JButton BSalir3;
-    private javax.swing.JButton BSalir4;
-    private javax.swing.JButton BSalir5;
-    private javax.swing.JButton BSalir6;
-    private javax.swing.JButton BSalir7;
-    private javax.swing.JPasswordField PFNip;
-    private javax.swing.JPasswordField PFNip1;
-    private javax.swing.JPasswordField PFNip2;
-    private javax.swing.JPasswordField PFNip3;
-    private javax.swing.JPasswordField PFNip4;
-    private javax.swing.JPasswordField PFNip5;
-    private javax.swing.JTextField TFUsuario;
-    private javax.swing.JTextField TFUsuario1;
-    private javax.swing.JTextField TFUsuario2;
-    private javax.swing.JTextField TFUsuario3;
-    private javax.swing.JTextField TFUsuario4;
-    private javax.swing.JTextField TFUsuario5;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
-    private javax.swing.JLabel jLabel14;
+    private javax.swing.JButton BEmpleados;
+    private javax.swing.JButton BIngresos;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     // End of variables declaration//GEN-END:variables
 }

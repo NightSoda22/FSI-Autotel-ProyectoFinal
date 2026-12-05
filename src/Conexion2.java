@@ -128,5 +128,30 @@ public class Conexion2 {
             return new Object[]{0, "Error de conexión o del procedimiento: " + ex.getMessage()};
         }
     }
+    
+    public String obtenerDato(String consulta) {
+
+        String resultado = "";
+
+        try {
+            Statement st = con.createStatement();
+            ResultSet rs = st.executeQuery(consulta);
+            while (rs.next()) {
+                resultado = rs.getString(1);
+            }
+            return resultado;
+        } catch (Exception e) {
+            return resultado;
+        }
+    }
+    public int desconectar() {
+        try {
+            con.close();
+            return 1;
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+            return 0;
+        }
+    }
 
 }

@@ -1,3 +1,6 @@
+
+import javax.swing.JOptionPane;
+
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,11 +13,20 @@
  */
 public class FLogin extends javax.swing.JFrame {
 
-    /**
-     * Creates new form FLogin
-     */
+    Conexion2 cnx = new Conexion2();
+    String rol = "SELECT rol_emp FROM empleados WHERE usr_emp = '%s' AND nip_emp = '%s'";
+    int intentos=0;
+    
     public FLogin() {
         initComponents();
+        setTitle("AUTOTEL - LOGIN");
+        setLocationRelativeTo(this);
+        
+        
+        if (cnx.conectar("127.0.0.1", "autotel", "root", "") == 0) {
+            JOptionPane.showMessageDialog(this, "Sin conexión. La ventana se cerrará...");
+            System.exit(0);
+        }
     }
 
     /**
@@ -27,7 +39,6 @@ public class FLogin extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
@@ -41,29 +52,21 @@ public class FLogin extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(151, 169, 130));
 
-        jLabel1.setText("ICONO");
-
         jLabel2.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("AUTOTEL");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(42, 42, 42)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 391, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(22, 22, 22)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(19, 19, 19))
         );
 
@@ -80,6 +83,11 @@ public class FLogin extends javax.swing.JFrame {
         BEntrar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         BEntrar.setText("ENTRAR");
         BEntrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BEntrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BEntrarActionPerformed(evt);
+            }
+        });
 
         BSalir.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         BSalir.setText("SALIR");
@@ -104,11 +112,11 @@ public class FLogin extends javax.swing.JFrame {
                             .addComponent(TFUsuario)
                             .addComponent(PFNip, javax.swing.GroupLayout.DEFAULT_SIZE, 226, Short.MAX_VALUE)))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(110, 110, 110)
+                        .addGap(98, 98, 98)
                         .addComponent(BEntrar, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(53, 53, 53)
+                        .addGap(82, 82, 82)
                         .addComponent(BSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(105, Short.MAX_VALUE))
+                .addContainerGap(88, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -145,6 +153,44 @@ public class FLogin extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void BEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BEntrarActionPerformed
+       String usr = TFUsuario.getText();
+       String nip = PFNip.getText();
+       
+       String sql = String.format(rol, usr,nip);
+       String tipo = cnx.obtenerDato(sql);
+       
+       switch(tipo){
+           case "Gerente":
+               FGerente fg = new FGerente();
+               cnx.desconectar();
+               this.dispose();
+               fg.setVisible(true);
+               break;
+//           case "Empleado":
+//               FLavaCarros fl = new FLavaCarros();
+//               cnx.desconectar();
+//               this.dispose();
+//               fl.setVisible(true);
+//               break;
+//            case "Recepcionista":
+//               FRecepcionista fr = new FRecepcionista();
+//               cnx.desconectar();
+//               this.dispose();
+//               fr.setVisible(true);
+//               break;
+           case "":
+               JOptionPane.showMessageDialog(this, "Credenciales incorrectas");
+               intentos++;
+               if(intentos >= 3){
+                   JOptionPane.showMessageDialog(this, "Número de intentos excedidos");
+                   System.exit(0);
+               }
+               break;
+               
+       }
+    }//GEN-LAST:event_BEntrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -186,7 +232,6 @@ public class FLogin extends javax.swing.JFrame {
     private javax.swing.JButton BSalir;
     private javax.swing.JPasswordField PFNip;
     private javax.swing.JTextField TFUsuario;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
