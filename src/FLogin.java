@@ -78,8 +78,6 @@ public class FLogin extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
         jLabel4.setText("USUARIO:");
 
-        PFNip.setText("jPasswordField1");
-
         BEntrar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         BEntrar.setText("ENTRAR");
         BEntrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));

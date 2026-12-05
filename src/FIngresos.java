@@ -1,20 +1,33 @@
+
+import java.sql.ResultSet;
+import javax.swing.JOptionPane;
+
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-
 /**
  *
  * @author alber
  */
 public class FIngresos extends javax.swing.JFrame {
 
-    /**
-     * Creates new form FEmpleados
-     */
+    Conexion2 cnx = new Conexion2();
+    String todo = "SELECT * FROM ingresos";
+
     public FIngresos() {
         initComponents();
+        setTitle("AUTOTEL - INGRESOS MENSUALES");
+        setLocationRelativeTo(this);
+
+        if (cnx.conectar("127.0.0.1", "autotel", "root", "") == 0) {
+            JOptionPane.showMessageDialog(this, "Sin conexión. La ventana se cerrará...");
+            System.exit(0);
+        } else {
+            cnx.entablar(todo, TIngresos);
+        }
+
     }
 
     /**
@@ -36,11 +49,17 @@ public class FIngresos extends javax.swing.JFrame {
         jSeparator2 = new javax.swing.JToolBar.Separator();
         BMensual = new javax.swing.JButton();
         jSeparator3 = new javax.swing.JToolBar.Separator();
+        BTodo = new javax.swing.JButton();
+        jSeparator4 = new javax.swing.JToolBar.Separator();
+        TFiltro = new javax.swing.JTextField();
+        BFiltrar = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         TIngresos = new javax.swing.JTable();
         LIngresos = new javax.swing.JLabel();
-        LCantidad = new javax.swing.JLabel();
+        LServicios = new javax.swing.JLabel();
         jSeparator5 = new javax.swing.JSeparator();
+        LTotalIngresos = new javax.swing.JLabel();
+        LNumServicios = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -71,6 +90,11 @@ public class FIngresos extends javax.swing.JFrame {
         BHoy.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         BHoy.setText("HOY");
         BHoy.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BHoy.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BHoyActionPerformed(evt);
+            }
+        });
         jToolBar1.add(BHoy);
         jToolBar1.add(jSeparator1);
 
@@ -80,6 +104,11 @@ public class FIngresos extends javax.swing.JFrame {
         BSemanal.setFocusable(false);
         BSemanal.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         BSemanal.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BSemanal.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BSemanalActionPerformed(evt);
+            }
+        });
         jToolBar1.add(BSemanal);
         jToolBar1.add(jSeparator2);
 
@@ -89,10 +118,47 @@ public class FIngresos extends javax.swing.JFrame {
         BMensual.setFocusable(false);
         BMensual.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         BMensual.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BMensual.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BMensualActionPerformed(evt);
+            }
+        });
         jToolBar1.add(BMensual);
         jToolBar1.add(jSeparator3);
 
-        jPanel2.add(jToolBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 490, 866, 55));
+        BTodo.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BTodo.setText("TODO");
+        BTodo.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BTodo.setFocusable(false);
+        BTodo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BTodo.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BTodo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BTodoActionPerformed(evt);
+            }
+        });
+        jToolBar1.add(BTodo);
+        jToolBar1.add(jSeparator4);
+
+        TFiltro.setMaximumSize(new java.awt.Dimension(150, 50));
+        TFiltro.setMinimumSize(new java.awt.Dimension(150, 50));
+        TFiltro.setPreferredSize(new java.awt.Dimension(150, 50));
+        jToolBar1.add(TFiltro);
+
+        BFiltrar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BFiltrar.setText("FILTRAR");
+        BFiltrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BFiltrar.setFocusable(false);
+        BFiltrar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BFiltrar.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BFiltrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BFiltrarActionPerformed(evt);
+            }
+        });
+        jToolBar1.add(BFiltrar);
+
+        jPanel2.add(jToolBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 260, 866, 55));
 
         TIngresos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -107,21 +173,31 @@ public class FIngresos extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(TIngresos);
 
-        jPanel2.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 866, 330));
+        jPanel2.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, 866, 170));
 
         LIngresos.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         LIngresos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         LIngresos.setText("INGRESOS TOTALES:");
         jPanel2.add(LIngresos, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 10, 350, -1));
 
-        LCantidad.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        LCantidad.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        LCantidad.setText("CANTIDAD DE SERVICIOS:");
-        jPanel2.add(LCantidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 350, -1));
+        LServicios.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        LServicios.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LServicios.setText("CANTIDAD DE SERVICIOS:");
+        jPanel2.add(LServicios, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 350, -1));
 
         jSeparator5.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator5.setOrientation(javax.swing.SwingConstants.VERTICAL);
         jPanel2.add(jSeparator5, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 0, 10, 160));
+
+        LTotalIngresos.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        LTotalIngresos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LTotalIngresos.setPreferredSize(new java.awt.Dimension(87, 32));
+        jPanel2.add(LTotalIngresos, new org.netbeans.lib.awtextra.AbsoluteConstraints(537, 50, 260, -1));
+
+        LNumServicios.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        LNumServicios.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LNumServicios.setPreferredSize(new java.awt.Dimension(87, 32));
+        jPanel2.add(LNumServicios, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 50, 290, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -140,6 +216,93 @@ public class FIngresos extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void BHoyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BHoyActionPerformed
+        String Servicios = "SELECT COUNT(*) FROM ingresos WHERE DATE(fecha_jornada) = CURDATE()";
+        String Ingresos = "SELECT SUM(precio_tipo_serv) FROM ingresos WHERE DATE(fecha_jornada) = CURDATE()";
+        String hoy = "SELECT * FROM ingresos WHERE DATE(fecha_jornada) = CURDATE()";
+
+        String cantidad = cnx.obtenerDato(Servicios);
+        String ingresos = cnx.obtenerDato(Ingresos);
+
+        if (ingresos == null) {
+            ingresos = "0.00";
+        }
+
+        LNumServicios.setText(cantidad);
+        LTotalIngresos.setText("$" + ingresos);
+        cnx.entablar(hoy, TIngresos);
+    }//GEN-LAST:event_BHoyActionPerformed
+
+    private void BSemanalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BSemanalActionPerformed
+        String Servicios = "SELECT COUNT(*) FROM ingresos WHERE YEARWEEK(fecha_jornada, 1) = YEARWEEK(CURDATE(), 1)";
+        String Ingresos = "SELECT SUM(precio_tipo_serv) FROM ingresos WHERE YEARWEEK(fecha_jornada, 1) = YEARWEEK(CURDATE(), 1)";
+        String semanal = "SELECT * FROM ingresos WHERE YEARWEEK(fecha_jornada, 1) = YEARWEEK(CURDATE(), 1)";
+
+        String cantidad = cnx.obtenerDato(Servicios);
+        String ingresos = cnx.obtenerDato(Ingresos);
+
+        if (ingresos == null) {
+            ingresos = "0.00";
+        }
+
+        LNumServicios.setText(cantidad);
+        LTotalIngresos.setText("$" + ingresos);
+        cnx.entablar(semanal, TIngresos);
+    }//GEN-LAST:event_BSemanalActionPerformed
+
+    private void BMensualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BMensualActionPerformed
+        String Servicios = "SELECT COUNT(*) FROM ingresos WHERE MONTH(fecha_jornada) = MONTH(CURDATE()) AND YEAR(fecha_jornada) = YEAR(CURDATE())";
+        String Ingresos = "SELECT SUM(precio_tipo_serv) FROM ingresos WHERE MONTH(fecha_jornada) = MONTH(CURDATE()) AND YEAR(fecha_jornada) = YEAR(CURDATE())";
+        String mensual = "SELECT * FROM ingresos WHERE MONTH(fecha_jornada) = MONTH(CURDATE()) AND YEAR(fecha_jornada) = YEAR(CURDATE())";
+
+        String cantidad = cnx.obtenerDato(Servicios);
+        String ingresos = cnx.obtenerDato(Ingresos);
+
+        if (ingresos == null) {
+            ingresos = "0.00";
+        }
+
+        LNumServicios.setText(cantidad);
+        LTotalIngresos.setText("$" + ingresos);
+        cnx.entablar(mensual, TIngresos);
+    }//GEN-LAST:event_BMensualActionPerformed
+
+    private void BTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTodoActionPerformed
+        String Servicios = "SELECT COUNT(*) FROM ingresos";
+        String Ingresos = "SELECT SUM(precio_tipo_serv) FROM ingresos";
+        String todo = "SELECT * FROM ingresos";
+
+        String cantidad = cnx.obtenerDato(Servicios);
+        String ingresos = cnx.obtenerDato(Ingresos);
+
+        if (ingresos == null) {
+            ingresos = "0.00";
+        }
+
+        LNumServicios.setText(cantidad);
+        LTotalIngresos.setText("$" + ingresos);
+        cnx.entablar(todo, TIngresos);
+    }//GEN-LAST:event_BTodoActionPerformed
+
+    private void BFiltrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BFiltrarActionPerformed
+        String filtro = TFiltro.getText();
+
+        String Servicios = "SELECT COUNT(*) FROM ingresos WHERE DATE(fecha_jornada) = '" + filtro + "'";
+        String Ingresos = "SELECT SUM(precio_tipo_serv) FROM ingresos WHERE DATE(fecha_jornada) = '" + filtro + "'";
+        String porFecha = "SELECT * FROM ingresos WHERE DATE(fecha_jornada) = '" + filtro + "'";
+
+        String cantidad = cnx.obtenerDato(Servicios);
+        String ingresos = cnx.obtenerDato(Ingresos);
+
+        if (ingresos == null) {
+            ingresos = "0.00";
+        }
+
+        LNumServicios.setText(cantidad);
+        LTotalIngresos.setText("$" + ingresos);
+        cnx.entablar(porFecha, TIngresos);
+    }//GEN-LAST:event_BFiltrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -177,11 +340,16 @@ public class FIngresos extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BFiltrar;
     private javax.swing.JButton BHoy;
     private javax.swing.JButton BMensual;
     private javax.swing.JButton BSemanal;
-    private javax.swing.JLabel LCantidad;
+    private javax.swing.JButton BTodo;
     private javax.swing.JLabel LIngresos;
+    private javax.swing.JLabel LNumServicios;
+    private javax.swing.JLabel LServicios;
+    private javax.swing.JLabel LTotalIngresos;
+    private javax.swing.JTextField TFiltro;
     private javax.swing.JTable TIngresos;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
@@ -190,6 +358,7 @@ public class FIngresos extends javax.swing.JFrame {
     private javax.swing.JToolBar.Separator jSeparator1;
     private javax.swing.JToolBar.Separator jSeparator2;
     private javax.swing.JToolBar.Separator jSeparator3;
+    private javax.swing.JToolBar.Separator jSeparator4;
     private javax.swing.JSeparator jSeparator5;
     private javax.swing.JToolBar jToolBar1;
     // End of variables declaration//GEN-END:variables

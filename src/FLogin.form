@@ -156,9 +156,6 @@
         <Component class="javax.swing.JTextField" name="TFUsuario">
         </Component>
         <Component class="javax.swing.JPasswordField" name="PFNip">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="jPasswordField1"/>
-          </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="BEntrar">
           <Properties>

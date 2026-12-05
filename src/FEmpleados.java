@@ -1,4 +1,3 @@
-
 import java.io.File;
 import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
@@ -22,6 +21,7 @@ public class FEmpleados extends javax.swing.JFrame {
 
     public FEmpleados() {
         initComponents();
+        setTitle("AUTOTEL - GESTIÓN DE EMPLEADOS");
         setLocationRelativeTo(this);
 
         if (cnx.conectar("127.0.0.1", "autotel", "root", "") == 0) {
@@ -229,24 +229,24 @@ public class FEmpleados extends javax.swing.JFrame {
 
         jLabel8.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel8.setText("NOMBRE:");
-        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(319, 291, -1, -1));
-        jPanel2.add(TFNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(423, 297, 179, -1));
+        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 310, -1, -1));
+        jPanel2.add(TFNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 310, 179, -1));
 
         jLabel9.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel9.setText("NACIMIENTO:");
-        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(319, 323, -1, -1));
+        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 340, -1, -1));
 
         jLabel10.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel10.setText("TURNO:");
-        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 360, -1, -1));
+        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 370, -1, -1));
 
         CBTurno.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Matutino", "Vespertino" }));
-        jPanel2.add(CBTurno, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 360, 142, 25));
+        jPanel2.add(CBTurno, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 370, 170, 25));
 
         jLabel11.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         jLabel11.setText("USUARIO:");
-        jPanel2.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(319, 385, -1, -1));
-        jPanel2.add(TFNomUsr, new org.netbeans.lib.awtextra.AbsoluteConstraints(425, 391, 177, -1));
+        jPanel2.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 400, -1, -1));
+        jPanel2.add(TFNomUsr, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 400, 177, -1));
 
         LFoto.setBackground(new java.awt.Color(148, 161, 149));
         LFoto.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "FOTO:", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI Black", 0, 13))); // NOI18N
@@ -257,7 +257,7 @@ public class FEmpleados extends javax.swing.JFrame {
             }
         });
         jPanel2.add(LFoto, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 290, 173, 149));
-        jPanel2.add(TFFecha_nac, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 330, 140, -1));
+        jPanel2.add(TFFecha_nac, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 340, 140, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

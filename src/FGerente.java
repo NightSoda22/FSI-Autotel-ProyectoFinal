@@ -16,6 +16,7 @@ public class FGerente extends javax.swing.JFrame {
 
     public FGerente() {
         initComponents();
+        setTitle("AUTOTEL - GERENTE");
         setLocationRelativeTo(this);
 
         if (cnx.conectar("127.0.0.1", "autotel", "root", "") == 0) {
