@@ -14,7 +14,10 @@ import java.sql.Timestamp;
 import java.sql.Types;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JComboBox;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
@@ -128,7 +131,7 @@ public class Conexion2 {
             return new Object[]{0, "Error de conexión o del procedimiento: " + ex.getMessage()};
         }
     }
-    
+
     public String obtenerDato(String consulta) {
 
         String resultado = "";
@@ -153,5 +156,20 @@ public class Conexion2 {
             return 0;
         }
     }
-
+    public void seleccionar(String consulta, JComboBox box) {
+        ArrayList<String> datos = new ArrayList();
+        try {
+            Statement ps = con.createStatement();
+            ResultSet rs = ps.executeQuery(consulta);
+            while (rs.next()) {
+                datos.add(rs.getString(1));
+            }
+            if (datos.size() > 0) {
+                DefaultComboBoxModel cbm = new DefaultComboBoxModel(datos.toArray());
+                box.setModel(cbm);
+            }
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
 }
