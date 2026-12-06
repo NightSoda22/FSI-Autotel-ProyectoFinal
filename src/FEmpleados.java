@@ -1,3 +1,4 @@
+
 import java.io.File;
 import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
@@ -278,67 +279,70 @@ public class FEmpleados extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BAgregarActionPerformed
-        String curp = TFCurp.getText();
-        String nombre = TFNombre.getText();
-        String sexo = CBSexo.getSelectedItem().toString();
-        String fecha_nac = TFFecha_nac.getText();
-        String rol = CBRol.getSelectedItem().toString();
-        String turno = CBTurno.getSelectedItem().toString();
-        String estado = CBEstado.getSelectedItem().toString();
-        String usr_emp = TFNomUsr.getText();
-        String nip = TFNip.getText();
+        try {
+            Object[] valores = {
+                TFCurp.getText().trim(),
+                TFNombre.getText().trim(),
+                CBSexo.getSelectedItem().toString(),
+                java.time.LocalDate.parse(TFFecha_nac.getText().trim()),
+                CBRol.getSelectedItem().toString(),
+                CBTurno.getSelectedItem().toString(),
+                CBEstado.getSelectedItem().toString(),
+                TFNomUsr.getText().trim(),
+                TFNip.getText().trim(),
+                fotoEmpleado
+            };
 
-        Empleado ee = new Empleado(
-                curp,
-                nombre,
-                sexo,
-                fecha_nac,
-                rol,
-                turno,
-                estado,
-                usr_emp,
-                nip,
-                null
-        );
+            Object[] resultado = cnx.ejecutarCRUD("insertar_empleado", valores);
 
-        if (ee.insertar(cnx.con) == 1) {
-            cnx.entablar(Empleado.todos, TEmpleados);
-            JOptionPane.showMessageDialog(this, "Datos del empleado registrados correctamente");
-        } else {
-            JOptionPane.showMessageDialog(this, "No se pudo registrar los datos del empleado");
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, resultado[1].toString()
+            );
+
+            if (Integer.parseInt(resultado[0].toString()) == 1) {
+                cnx.entablar(todo, TEmpleados);
+            }
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Error al agregar empleado: " + e.getMessage()
+            );
         }
+
     }//GEN-LAST:event_BAgregarActionPerformed
 
     private void BActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BActualizarActionPerformed
-        String curp = TFCurp.getText();
-        String nombre = TFNombre.getText();
-        String sexo = CBSexo.getSelectedItem().toString();
-        String fecha_nac = TFFecha_nac.getText();
-        String rol = CBRol.getSelectedItem().toString();
-        String turno = CBTurno.getSelectedItem().toString();
-        String estado = CBEstado.getSelectedItem().toString();
-        String usr_emp = TFNomUsr.getText();
-        String nip = TFNip.getText();
 
-        Empleado ee = new Empleado(
-                curp,
-                nombre,
-                sexo,
-                fecha_nac,
-                rol,
-                turno,
-                estado,
-                usr_emp,
-                nip,
-                null
-        );
+        try {
+            Object[] valores = {
+                TFCurp.getText().trim(),
+                TFNombre.getText().trim(),
+                CBSexo.getSelectedItem().toString(),
+                java.time.LocalDate.parse(TFFecha_nac.getText().trim()),
+                CBRol.getSelectedItem().toString(),
+                CBTurno.getSelectedItem().toString(),
+                CBEstado.getSelectedItem().toString(),
+                TFNomUsr.getText().trim(),
+                TFNip.getText().trim(),
+                fotoEmpleado
+            };
 
-        if (ee.actualizar(cnx.con) == 1) {
-            cnx.entablar(Empleado.todos, TEmpleados);
-            JOptionPane.showMessageDialog(this, "Datos del empleado actualizados correctamente");
-        } else {
-            JOptionPane.showMessageDialog(this, "No se pudo actualizar los datos del empleado");
+            Object[] resultado = cnx.ejecutarCRUD("actualizar_empleado", valores);
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, resultado[1].toString()
+            );
+
+            if (Integer.parseInt(resultado[0].toString()) == 1) {
+                cnx.entablar(todo, TEmpleados);
+            }
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Error al actualizar empleado: " + e.getMessage()
+            );
         }
+
     }//GEN-LAST:event_BActualizarActionPerformed
 
     private void TEmpleadosMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TEmpleadosMousePressed
@@ -359,35 +363,27 @@ public class FEmpleados extends javax.swing.JFrame {
     }//GEN-LAST:event_TEmpleadosMousePressed
 
     private void BBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BBorrarActionPerformed
-        String curp = TFCurp.getText();
-        String nombre = TFNombre.getText();
-        String sexo = CBSexo.getSelectedItem().toString();
-        String fecha_nac = TFFecha_nac.getText();
-        String rol = CBRol.getSelectedItem().toString();
-        String turno = CBTurno.getSelectedItem().toString();
-        String estado = CBEstado.getSelectedItem().toString();
-        String usr_emp = TFNomUsr.getText();
-        String nip = TFNip.getText();
+        try {
+            Object[] valores = {
+                TFCurp.getText().trim()
+            };
 
-        Empleado ee = new Empleado(
-                curp,
-                nombre,
-                sexo,
-                fecha_nac,
-                rol,
-                turno,
-                estado,
-                usr_emp,
-                nip,
-                null
-        );
+            Object[] resultado = cnx.ejecutarCRUD("eliminar_empleado", valores);
 
-        if (ee.borrar(cnx.con) == 1) {
-            cnx.entablar(Empleado.todos, TEmpleados);
-            JOptionPane.showMessageDialog(this, "Datos del empleado eliminados correctamente");
-        } else {
-            JOptionPane.showMessageDialog(this, "No se pudo borrar los datos del empleado");
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, resultado[1].toString()
+            );
+
+            if (Integer.parseInt(resultado[0].toString()) == 1) {
+                cnx.entablar(todo, TEmpleados);
+            }
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this, "Error al borrar empleado: " + e.getMessage()
+            );
         }
+
     }//GEN-LAST:event_BBorrarActionPerformed
 
     private void LFotoMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_LFotoMousePressed
