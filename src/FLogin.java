@@ -173,10 +173,10 @@ public class FLogin extends javax.swing.JFrame {
 //               fl.setVisible(true);
 //               break;
             case "Recepcionista":
-               FRecepcion fr = new FRecepcion();
+               FMenu fm = new FMenu();
                cnx.desconectar();
                this.dispose();
-               fr.setVisible(true);
+               fm.setVisible(true);
                break;
            case "":
                JOptionPane.showMessageDialog(this, "Credenciales incorrectas");

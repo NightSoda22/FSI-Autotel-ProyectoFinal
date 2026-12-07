@@ -2,7 +2,7 @@ import java.sql.*;
 
 public class Vehiculo {
 
-    static String todos = "SELECT matricula AS Matricula, propietario AS Dueño, marca_carro AS Marca, modelo_carro AS Modelo FROM vehiculo ORDER BY matricula";
+    static String todos = "SELECT matricula AS Matricula, propietario AS Dueño, marca_carro AS Marca, modelo_carro AS Modelo FROM vehiculos ORDER BY matricula";
 
     String matricula, dueño, marca, modelo;
     
@@ -22,7 +22,7 @@ public class Vehiculo {
     public int insertar(Connection con){
         int resultado = 0;
         try {
-            String sql = "INSERT INTO vehiculo (matricula, propietario, marca_carro, modelo_carro) VALUES(?,?,?,?)";
+            String sql = "INSERT INTO vehiculos (matricula, propietario, marca_carro, modelo_carro) VALUES(?,?,?,?)";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, matricula);
             ps.setString(2, dueño);
@@ -39,7 +39,7 @@ public class Vehiculo {
     public int borrar(Connection con){
         int resultado = 0;
         try {
-            String sql = "DELETE FROM vehiculo WHERE matricula = ?";
+            String sql = "DELETE FROM vehiculos WHERE matricula = ?";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, matricula);
             return ps.executeUpdate();
@@ -52,7 +52,7 @@ public class Vehiculo {
     public int actualizar(Connection con){
         int resultado = 0;
         try {
-            String sql = "UPDATE vehiculo SET propietario = ?, marca_carro = ?, modelo_carro = ? WHERE matricula = ?";
+            String sql = "UPDATE vehiculos SET propietario = ?, marca_carro = ?, modelo_carro = ? WHERE matricula = ?";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, dueño);
             ps.setString(2, marca);

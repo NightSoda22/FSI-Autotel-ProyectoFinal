@@ -330,7 +330,7 @@ public class FVehiculos extends javax.swing.JFrame {
 
     private void BFiltroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BFiltroActionPerformed
         String dueño = TFFiltro.getText().trim();
-        String nom = "SELECT matricula AS Matricula, propietario AS Dueño, marca_carro AS Marca, modelo_carro AS Modelo FROM vehiculo WHERE propietario LIKE '%" + dueño + "%'";
+        String nom = "SELECT matricula AS Matricula, propietario AS Dueño, marca_carro AS Marca, modelo_carro AS Modelo FROM vehiculos WHERE propietario LIKE '%" + dueño + "%'";
         cnx.entablar(nom, TVehiculos);
     }//GEN-LAST:event_BFiltroActionPerformed
 

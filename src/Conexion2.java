@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
@@ -37,7 +38,7 @@ public class Conexion2 {
         }
     }
 
-    // Ejecuta un SELECT y muestra el resultado en una JTable
+    // Ejecuta un SELECT y muestra el resultado en una JTable (soporta imágenes BLOB)
     public void entablar(String consulta, JTable tabla) {
         try {
             Statement sentencia = con.createStatement();
@@ -45,11 +46,27 @@ public class Conexion2 {
             ResultSetMetaData metadatos = resultado.getMetaData();
             int totalColumnas = metadatos.getColumnCount();
 
-            // Modelo de la tabla que no permite editar las celdas
+            // Tamaño deseado para las miniaturas dentro de la tabla
+            int anchoImagen = 60;
+            int altoImagen = 60;
+            boolean contieneImagenes = false;
+
+            // Modelo de la tabla que no permite editar celdas y reconoce ImageIcon
             DefaultTableModel modelo = new DefaultTableModel() {
                 @Override
                 public boolean isCellEditable(int fila, int columna) {
                     return false;
+                }
+
+                @Override
+                public Class<?> getColumnClass(int columnIndex) {
+                    for (int fila = 0; fila < getRowCount(); fila++) {
+                        Object valor = getValueAt(fila, columnIndex);
+                        if (valor != null) {
+                            return valor.getClass();
+                        }
+                    }
+                    return super.getColumnClass(columnIndex);
                 }
             };
 
@@ -62,12 +79,35 @@ public class Conexion2 {
             while (resultado.next()) {
                 Object[] fila = new Object[totalColumnas];
                 for (int columna = 1; columna <= totalColumnas; columna++) {
-                    fila[columna - 1] = resultado.getObject(columna);
+                    Object dato = resultado.getObject(columna);
+
+                    // Si el dato es un arreglo de bytes (BLOB), lo convertimos a ImageIcon
+                    if (dato instanceof byte[]) {
+                        byte[] bytesImagen = (byte[]) dato;
+                        if (bytesImagen.length > 0) {
+                            ImageIcon iconoOriginal = new ImageIcon(bytesImagen);
+                            Image imgEscalada = escalarImagen(iconoOriginal.getImage(), anchoImagen, altoImagen);
+                            fila[columna - 1] = new ImageIcon(imgEscalada);
+                            contieneImagenes = true;
+                        } else {
+                            fila[columna - 1] = null;
+                        }
+                    } else {
+                        fila[columna - 1] = dato;
+                    }
                 }
                 modelo.addRow(fila);
             }
 
             tabla.setModel(modelo);
+
+            // Si la consulta trajo imágenes, ajustamos el alto de las filas para que se vean bien
+            if (contieneImagenes) {
+                tabla.setRowHeight(altoImagen + 8);
+            } else {
+                tabla.setRowHeight(22); // Alto normal si no hay imágenes
+            }
+
             resultado.close();
             sentencia.close();
         } catch (SQLException ex) {
@@ -75,7 +115,7 @@ public class Conexion2 {
         }
     }
 
-    // Cambia el tamaño de una imagen (se usa en la etiqueta de la foto)
+    // Cambia el tamaño de una imagen (se usa en la etiqueta de la foto y en la tabla)
     public static Image escalarImagen(Image imagen, int ancho, int alto) {
         return imagen.getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
     }
@@ -133,9 +173,7 @@ public class Conexion2 {
     }
 
     public String obtenerDato(String consulta) {
-
         String resultado = "";
-
         try {
             Statement st = con.createStatement();
             ResultSet rs = st.executeQuery(consulta);
@@ -147,6 +185,7 @@ public class Conexion2 {
             return resultado;
         }
     }
+
     public int desconectar() {
         try {
             con.close();
@@ -156,8 +195,9 @@ public class Conexion2 {
             return 0;
         }
     }
+
     public void seleccionar(String consulta, JComboBox box) {
-        ArrayList<String> datos = new ArrayList();
+        ArrayList<String> datos = new ArrayList<>();
         try {
             Statement ps = con.createStatement();
             ResultSet rs = ps.executeQuery(consulta);
@@ -172,4 +212,5 @@ public class Conexion2 {
             System.out.println(e.getMessage());
         }
     }
+
 }

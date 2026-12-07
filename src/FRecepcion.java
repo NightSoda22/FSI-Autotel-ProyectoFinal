@@ -19,20 +19,20 @@ public class FRecepcion extends javax.swing.JFrame {
     /**
      * Creates new form FRecepcion1
      */
-public FRecepcion() {
-    initComponents();
-    setLocationRelativeTo(this);
-    setTitle("AUTOTEL - RECEPCION");
+    public FRecepcion() {
+        initComponents();
+        setLocationRelativeTo(this);
+        setTitle("AUTOTEL - RECEPCION");
 
-    if (cnx.conectar("localhost", "autotel", "root", "") == 1) {
-        CBEstado.addItem("pagado");
-        cnx.entablar(todo, TRecepcion);
-        TRecepcion.removeColumn(TRecepcion.getColumnModel().getColumn(0));
-    } else {
-        JOptionPane.showMessageDialog(this, "No se pudo conectar");
-        System.exit(0);
+        if (cnx.conectar("localhost", "autotel", "root", "") == 1) {
+            CBEstado.addItem("pagado");
+            cnx.entablar(todo, TRecepcion);
+            TRecepcion.removeColumn(TRecepcion.getColumnModel().getColumn(0));
+        } else {
+            JOptionPane.showMessageDialog(this, "No se pudo conectar");
+            System.exit(0);
+        }
     }
-}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -156,29 +156,29 @@ public FRecepcion() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-    int ren = TRecepcion.getSelectedRow();
+        int ren = TRecepcion.getSelectedRow();
 
-    if (ren >= 0) {
-        String turno = TRecepcion.getModel().getValueAt(ren, 0).toString();
-        String estado = CBEstado.getSelectedItem().toString();
+        if (ren >= 0) {
+            String turno = TRecepcion.getModel().getValueAt(ren, 0).toString();
+            String estado = CBEstado.getSelectedItem().toString();
 
-        Object[] valores = {Integer.parseInt(turno), estado};
+            Object[] valores = {Integer.parseInt(turno), estado};
 
-        Object[] resultado = cnx.ejecutarCRUD("actualizar_estado_servicio", valores);
+            Object[] resultado = cnx.ejecutarCRUD("actualizar_estado_servicio", valores);
 
-        if ((int) resultado[0] == 1) {
-            JOptionPane.showMessageDialog(this, resultado[1].toString());
+            if ((int) resultado[0] == 1) {
+                JOptionPane.showMessageDialog(this, resultado[1].toString());
 
-            cnx.entablar(todo, TRecepcion);
-            TRecepcion.removeColumn(TRecepcion.getColumnModel().getColumn(0));
+                cnx.entablar(todo, TRecepcion);
+                TRecepcion.removeColumn(TRecepcion.getColumnModel().getColumn(0));
+
+            } else {
+                JOptionPane.showMessageDialog(this, resultado[1].toString());
+            }
 
         } else {
-            JOptionPane.showMessageDialog(this, resultado[1].toString());
+            JOptionPane.showMessageDialog(this, "Selecciona un servicio");
         }
-
-    } else {
-        JOptionPane.showMessageDialog(this, "Selecciona un servicio");
-    }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

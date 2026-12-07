@@ -359,6 +359,13 @@ public class FEmpleados extends javax.swing.JFrame {
             CBEstado.setSelectedItem(modelo.getValueAt(ren, 6).toString());
             TFNomUsr.setText(modelo.getValueAt(ren, 7).toString());
             TFNip.setText(modelo.getValueAt(ren, 8).toString());
+
+            if (modelo.getValueAt(ren, 9) != null) {
+                ImageIcon foto = new ImageIcon(cnx.escalarImagen(((ImageIcon) modelo.getValueAt(ren, 9)).getImage(), LFoto.getWidth() - 25, LFoto.getHeight() - 25));
+                LFoto.setIcon(foto);
+            } else {
+                LFoto.setIcon(null);
+            }
         }
     }//GEN-LAST:event_TEmpleadosMousePressed
 
