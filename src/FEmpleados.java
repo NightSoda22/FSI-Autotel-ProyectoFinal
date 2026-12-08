@@ -371,6 +371,7 @@ public class FEmpleados extends javax.swing.JFrame {
 
         if (ren >= 0) {
             TFCurp.setText(modelo.getValueAt(ren, 0).toString());
+            TFCurp.setEditable(false);
             TFNombre.setText(modelo.getValueAt(ren, 1).toString());
             CBSexo.setSelectedItem(modelo.getValueAt(ren, 2).toString());
             TFFecha_nac.setText(modelo.getValueAt(ren, 3).toString());
@@ -434,16 +435,13 @@ public class FEmpleados extends javax.swing.JFrame {
     private void BNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BNuevoActionPerformed
 
         TFCurp.setText("");
+        TFCurp.setEditable(true); // Vuelve a permitir escribir una CURP nueva
         TFNombre.setText("");
-        CBSexo.setSelectedItem("Otro");
         TFFecha_nac.setText("");
-        CBRol.setSelectedItem("Empleado");
-        CBTurno.setSelectedItem("Matutino");
-        CBEstado.setSelectedItem("Activo");
         TFNomUsr.setText("");
         TFNip.setText("");
         LFoto.setIcon(null);
-
+        TEmpleados.clearSelection();
         cnx.entablar(todo, TEmpleados);
     }//GEN-LAST:event_BNuevoActionPerformed
 
@@ -451,7 +449,7 @@ public class FEmpleados extends javax.swing.JFrame {
         String usuario = TFFiltro.getText().trim();
         String nom_usr = "SELECT curp_emp, nombre_emp, sexo_emp, fecha_nac_emp, rol_emp, turno_emp, estado_emp, usr_emp "
                 + "FROM empleados "
-                + " usr_emp = '" + usuario + "'";
+                + "WHERE usr_emp LIKE '%" + usuario + "%'";
         cnx.entablar(nom_usr, TEmpleados);
     }//GEN-LAST:event_BFiltroActionPerformed
 

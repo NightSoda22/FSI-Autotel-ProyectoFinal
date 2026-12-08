@@ -26,6 +26,7 @@ public class FIngresos extends javax.swing.JFrame {
             System.exit(0);
         } else {
             cnx.entablar(todo, TIngresos);
+            BTodo.doClick();
         }
 
     }
@@ -361,7 +362,7 @@ public class FIngresos extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new FEmpleados().setVisible(true);
+                new FIngresos().setVisible(true);
             }
         });
     }

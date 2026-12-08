@@ -35,6 +35,7 @@ public class FLavaCarros extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         TLavaCarros = new javax.swing.JTable();
         LEstado = new javax.swing.JLabel();
+        BVolver = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -92,6 +93,13 @@ public class FLavaCarros extends javax.swing.JFrame {
 
         LEstado.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
 
+        BVolver.setText("VOLVER");
+        BVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BVolverActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -109,6 +117,10 @@ public class FLavaCarros extends javax.swing.JFrame {
                         .addContainerGap()
                         .addComponent(jScrollPane1)))
                 .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(BVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 243, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(130, 130, 130))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -123,7 +135,9 @@ public class FLavaCarros extends javax.swing.JFrame {
                         .addComponent(jLabel1)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(12, 12, 12))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
+                .addComponent(BVolver)
+                .addContainerGap())
         );
 
         pack();
@@ -134,7 +148,7 @@ public class FLavaCarros extends javax.swing.JFrame {
 
         if (ren >= 0) {
             String matricula = TLavaCarros.getValueAt(ren, 0).toString();
-                String turno = cnx.obtenerDato("SELECT num_turno FROM servicios WHERE vehiculo_matricula = '" + matricula + "' AND estados != 'pagado'");
+                String turno = cnx.obtenerDato("SELECT num_turno FROM servicios WHERE vehiculo_matricula = '" + matricula + "' AND estados = 'pendiente'");
 
             Object[] valores = {Integer.parseInt(turno), "listo"};
             Object[] resultado = cnx.ejecutarCRUD("actualizar_estado_servicio", valores);
@@ -161,6 +175,13 @@ public class FLavaCarros extends javax.swing.JFrame {
             LEstado.setText(estado);
         }        // TODO add your handling code here:
     }//GEN-LAST:event_TLavaCarrosMousePressed
+
+    private void BVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BVolverActionPerformed
+        FLogin fl = new FLogin();
+        fl.setVisible(true);
+        cnx.desconectar();
+        this.dispose();
+    }//GEN-LAST:event_BVolverActionPerformed
 
     /**
      * @param args the command line arguments
@@ -199,6 +220,7 @@ public class FLavaCarros extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BActualizar;
+    private javax.swing.JButton BVolver;
     private javax.swing.JLabel LEstado;
     private javax.swing.JTable TLavaCarros;
     private javax.swing.JLabel jLabel1;
