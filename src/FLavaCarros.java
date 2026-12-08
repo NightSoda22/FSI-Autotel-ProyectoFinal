@@ -1,9 +1,22 @@
+
+import javax.swing.JOptionPane;
+
 public class FLavaCarros extends javax.swing.JFrame {
 
     Conexion2 cnx = new Conexion2();
     String todo = "SELECT * FROM vista_lavacarros";
+
     public FLavaCarros() {
         initComponents();
+        setTitle("AUTOTEL - LAVACARROS");
+        setLocationRelativeTo(this);
+
+        if (cnx.conectar("localhost", "autotel", "root", "") == 1) {
+            cnx.entablar(todo, TLavaCarros);
+        } else {
+            JOptionPane.showMessageDialog(this, "No se pudo conectar");
+            System.exit(0);
+        }
     }
 
     /**
@@ -15,21 +28,139 @@ public class FLavaCarros extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        BActualizar = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        TLavaCarros = new javax.swing.JTable();
+        LEstado = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setBackground(new java.awt.Color(151, 169, 130));
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel3.setText("AUTOTEL - Lava Carros");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 469, Short.MAX_VALUE)
+                .addGap(23, 23, 23))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        BActualizar.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
+        BActualizar.setText("ACTUALIZAR");
+        BActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BActualizarActionPerformed(evt);
+            }
+        });
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
+        jLabel1.setText("ESTADO:");
+
+        TLavaCarros.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        TLavaCarros.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                TLavaCarrosMousePressed(evt);
+            }
+        });
+        jScrollPane1.setViewportView(TLavaCarros);
+
+        LEstado.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(BActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(LEstado, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jScrollPane1)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(12, 12, 12)
+                        .addComponent(LEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(BActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel1)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void BActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BActualizarActionPerformed
+        int ren = TLavaCarros.getSelectedRow();;
+
+        if (ren >= 0) {
+            String matricula = TLavaCarros.getValueAt(ren, 0).toString();
+                String turno = cnx.obtenerDato("SELECT num_turno FROM servicios WHERE vehiculo_matricula = '" + matricula + "' AND estados != 'pagado'");
+
+            Object[] valores = {Integer.parseInt(turno), "listo"};
+            Object[] resultado = cnx.ejecutarCRUD("actualizar_estado_servicio", valores);
+
+            if ((int) resultado[0] == 1) {
+                JOptionPane.showMessageDialog(this, resultado[1].toString());
+                LEstado.setText("ESTADO: listo");
+
+                cnx.entablar(todo, TLavaCarros);
+            } else {
+                JOptionPane.showMessageDialog(this, resultado[1].toString());
+            }
+
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecciona un servicio");
+        }
+    }//GEN-LAST:event_BActualizarActionPerformed
+
+    private void TLavaCarrosMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TLavaCarrosMousePressed
+        int fila = TLavaCarros.getSelectedRow();
+        if (fila >= 0) {
+            int ultimaColumna = TLavaCarros.getColumnCount() - 1;
+            String estado = TLavaCarros.getValueAt(fila, ultimaColumna).toString();
+            LEstado.setText(estado);
+        }        // TODO add your handling code here:
+    }//GEN-LAST:event_TLavaCarrosMousePressed
 
     /**
      * @param args the command line arguments
@@ -67,5 +198,12 @@ public class FLavaCarros extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BActualizar;
+    private javax.swing.JLabel LEstado;
+    private javax.swing.JTable TLavaCarros;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }

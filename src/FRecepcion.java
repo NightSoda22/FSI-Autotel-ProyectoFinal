@@ -25,7 +25,6 @@ public class FRecepcion extends javax.swing.JFrame {
         setTitle("AUTOTEL - RECEPCION");
 
         if (cnx.conectar("localhost", "autotel", "root", "") == 1) {
-            CBEstado.addItem("pagado");
             cnx.entablar(todo, TRecepcion);
             TRecepcion.removeColumn(TRecepcion.getColumnModel().getColumn(0));
         } else {
@@ -48,8 +47,10 @@ public class FRecepcion extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        CBEstado = new javax.swing.JComboBox<>();
-        jButton1 = new javax.swing.JButton();
+        BActualizar = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        LEstado = new javax.swing.JLabel();
+        BMenu = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -65,6 +66,11 @@ public class FRecepcion extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        TRecepcion.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                TRecepcionMousePressed(evt);
+            }
+        });
         jScrollPane1.setViewportView(TRecepcion);
 
         jPanel1.setBackground(new java.awt.Color(151, 169, 130));
@@ -92,46 +98,58 @@ public class FRecepcion extends javax.swing.JFrame {
 
         jPanel2.setBackground(new java.awt.Color(174, 182, 165));
 
-        CBEstado.setBackground(new java.awt.Color(151, 169, 130));
-        CBEstado.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
-        CBEstado.setToolTipText("pendiente, listo, pagado");
-        CBEstado.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "ESTADO", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI Black", 1, 14))); // NOI18N
-        CBEstado.setMaximumSize(new java.awt.Dimension(200, 100));
-        CBEstado.setMinimumSize(new java.awt.Dimension(200, 100));
-        CBEstado.setPreferredSize(new java.awt.Dimension(200, 100));
-
-        jButton1.setBackground(new java.awt.Color(151, 169, 130));
-        jButton1.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
-        jButton1.setText("ACTUALIZAR");
-        jButton1.setFocusable(false);
-        jButton1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        jButton1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        BActualizar.setBackground(new java.awt.Color(151, 169, 130));
+        BActualizar.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
+        BActualizar.setText("ACTUALIZAR");
+        BActualizar.setFocusable(false);
+        BActualizar.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BActualizar.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BActualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                BActualizarActionPerformed(evt);
             }
         });
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
+        jLabel1.setText("ESTADO:");
+
+        LEstado.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(38, 38, 38)
-                .addComponent(CBEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 268, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(186, 186, 186))
+                .addGap(258, 258, 258)
+                .addComponent(BActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 97, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(13, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(CBEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 77, Short.MAX_VALUE))
-                .addContainerGap())
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(37, 37, 37)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(BActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        BMenu.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
+        BMenu.setText("VOLVER AL MENÚ");
+        BMenu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BMenuActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -139,39 +157,43 @@ public class FRecepcion extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jScrollPane1)
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(BMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 284, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(271, 271, 271))
             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(1, 1, 1)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 271, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(BMenu, javax.swing.GroupLayout.DEFAULT_SIZE, 57, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void BActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BActualizarActionPerformed
         int ren = TRecepcion.getSelectedRow();
 
         if (ren >= 0) {
             String turno = TRecepcion.getModel().getValueAt(ren, 0).toString();
-            String estado = CBEstado.getSelectedItem().toString();
 
-            Object[] valores = {Integer.parseInt(turno), estado};
+            Object[] valores = {Integer.parseInt(turno), "pagado"};
 
             Object[] resultado = cnx.ejecutarCRUD("actualizar_estado_servicio", valores);
 
             if ((int) resultado[0] == 1) {
                 JOptionPane.showMessageDialog(this, resultado[1].toString());
+                LEstado.setText("ESTADO: pagado");
 
                 cnx.entablar(todo, TRecepcion);
                 TRecepcion.removeColumn(TRecepcion.getColumnModel().getColumn(0));
-
             } else {
                 JOptionPane.showMessageDialog(this, resultado[1].toString());
             }
@@ -179,7 +201,23 @@ public class FRecepcion extends javax.swing.JFrame {
         } else {
             JOptionPane.showMessageDialog(this, "Selecciona un servicio");
         }
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_BActualizarActionPerformed
+
+    private void BMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BMenuActionPerformed
+        FMenu fm = new FMenu();
+        fm.setVisible(true);
+        cnx.desconectar();
+        this.dispose();
+    }//GEN-LAST:event_BMenuActionPerformed
+
+    private void TRecepcionMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TRecepcionMousePressed
+        int fila = TRecepcion.getSelectedRow();
+        if (fila >= 0) {
+            int ultimaColumna = TRecepcion.getColumnCount() - 1;
+            String estado = TRecepcion.getValueAt(fila, ultimaColumna).toString();
+            LEstado.setText(estado);
+        }
+    }//GEN-LAST:event_TRecepcionMousePressed
 
     /**
      * @param args the command line arguments
@@ -217,9 +255,11 @@ public class FRecepcion extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> CBEstado;
+    private javax.swing.JButton BActualizar;
+    private javax.swing.JButton BMenu;
+    private javax.swing.JLabel LEstado;
     private javax.swing.JTable TRecepcion;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;

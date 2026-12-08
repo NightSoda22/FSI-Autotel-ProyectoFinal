@@ -53,6 +53,8 @@ public class FIngresos extends javax.swing.JFrame {
         jSeparator4 = new javax.swing.JToolBar.Separator();
         TFiltro = new javax.swing.JTextField();
         BFiltrar = new javax.swing.JButton();
+        jSeparator6 = new javax.swing.JToolBar.Separator();
+        BVolver = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         TIngresos = new javax.swing.JTable();
         LIngresos = new javax.swing.JLabel();
@@ -157,6 +159,24 @@ public class FIngresos extends javax.swing.JFrame {
             }
         });
         jToolBar1.add(BFiltrar);
+
+        jSeparator6.setMaximumSize(new java.awt.Dimension(20, 32767));
+        jSeparator6.setMinimumSize(new java.awt.Dimension(20, 0));
+        jSeparator6.setPreferredSize(new java.awt.Dimension(20, 0));
+        jToolBar1.add(jSeparator6);
+
+        BVolver.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BVolver.setText("VOLVER");
+        BVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BVolver.setFocusable(false);
+        BVolver.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BVolver.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BVolverActionPerformed(evt);
+            }
+        });
+        jToolBar1.add(BVolver);
 
         jPanel2.add(jToolBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 260, 866, 55));
 
@@ -304,6 +324,13 @@ public class FIngresos extends javax.swing.JFrame {
         cnx.entablar(porFecha, TIngresos);
     }//GEN-LAST:event_BFiltrarActionPerformed
 
+    private void BVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BVolverActionPerformed
+        FGerente fg = new FGerente();
+        fg.setVisible(true);
+        cnx.desconectar();
+        this.dispose();
+    }//GEN-LAST:event_BVolverActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -345,6 +372,7 @@ public class FIngresos extends javax.swing.JFrame {
     private javax.swing.JButton BMensual;
     private javax.swing.JButton BSemanal;
     private javax.swing.JButton BTodo;
+    private javax.swing.JButton BVolver;
     private javax.swing.JLabel LIngresos;
     private javax.swing.JLabel LNumServicios;
     private javax.swing.JLabel LServicios;
@@ -360,6 +388,7 @@ public class FIngresos extends javax.swing.JFrame {
     private javax.swing.JToolBar.Separator jSeparator3;
     private javax.swing.JToolBar.Separator jSeparator4;
     private javax.swing.JSeparator jSeparator5;
+    private javax.swing.JToolBar.Separator jSeparator6;
     private javax.swing.JToolBar jToolBar1;
     // End of variables declaration//GEN-END:variables
 }

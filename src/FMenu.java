@@ -16,7 +16,7 @@ public class FMenu extends javax.swing.JFrame {
 
     public FMenu() {
         initComponents();
-        setTitle("AUTOTEL - GERENTE");
+        setTitle("AUTOTEL - RECEPCIONISTA");
         setLocationRelativeTo(this);
 
         if (cnx.conectar("127.0.0.1", "autotel", "root", "") == 0) {
@@ -45,9 +45,9 @@ public class FMenu extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(151, 169, 130));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI Black", 1, 28)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setText("BIENVENIDO GERENTE !");
+        jLabel2.setText("BIENVENIDO RECEPCIONISTA !");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);

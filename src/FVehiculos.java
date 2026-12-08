@@ -71,6 +71,7 @@ public class FVehiculos extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         TFModelo = new javax.swing.JTextField();
         TFMarca = new javax.swing.JTextField();
+        BMenu = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -196,12 +197,6 @@ public class FVehiculos extends javax.swing.JFrame {
         jLabel3.setText("MATRICULA:");
         jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(-50, 300, 200, -1));
         jPanel2.add(TFPropietario, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 330, 220, -1));
-
-        TFMatrix.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                TFMatrixActionPerformed(evt);
-            }
-        });
         jPanel2.add(TFMatrix, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 300, 220, -1));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
@@ -220,19 +215,36 @@ public class FVehiculos extends javax.swing.JFrame {
         jPanel2.add(TFModelo, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 330, 220, -1));
         jPanel2.add(TFMarca, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 300, 220, -1));
 
+        BMenu.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
+        BMenu.setText("VOLVER AL MENÚ");
+        BMenu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BMenuActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(277, 277, 277)
+                .addComponent(BMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 284, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
+                .addComponent(BMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         pack();
@@ -334,9 +346,12 @@ public class FVehiculos extends javax.swing.JFrame {
         cnx.entablar(nom, TVehiculos);
     }//GEN-LAST:event_BFiltroActionPerformed
 
-    private void TFMatrixActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TFMatrixActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_TFMatrixActionPerformed
+    private void BMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BMenuActionPerformed
+        FMenu fm = new FMenu();
+        fm.setVisible(true);
+        cnx.desconectar();
+        this.dispose();
+    }//GEN-LAST:event_BMenuActionPerformed
 
     /**
      * @param args the command line arguments
@@ -378,6 +393,7 @@ public class FVehiculos extends javax.swing.JFrame {
     private javax.swing.JButton BAgregar;
     private javax.swing.JButton BBorrar;
     private javax.swing.JButton BFiltro;
+    private javax.swing.JButton BMenu;
     private javax.swing.JButton BNuevo;
     private javax.swing.JTextField TFFiltro;
     private javax.swing.JTextField TFMarca;

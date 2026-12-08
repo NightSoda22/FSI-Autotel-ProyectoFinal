@@ -56,6 +56,8 @@ public class FEmpleados extends javax.swing.JFrame {
         jSeparator4 = new javax.swing.JToolBar.Separator();
         TFFiltro = new javax.swing.JTextField();
         BFiltro = new javax.swing.JButton();
+        jSeparator5 = new javax.swing.JToolBar.Separator();
+        BVolver = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         TEmpleados = new javax.swing.JTable();
         jLabel3 = new javax.swing.JLabel();
@@ -90,7 +92,7 @@ public class FEmpleados extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -104,7 +106,7 @@ public class FEmpleados extends javax.swing.JFrame {
 
         jToolBar1.setRollover(true);
 
-        BNuevo.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BNuevo.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         BNuevo.setText("NUEVO");
         BNuevo.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         BNuevo.addActionListener(new java.awt.event.ActionListener() {
@@ -115,7 +117,7 @@ public class FEmpleados extends javax.swing.JFrame {
         jToolBar1.add(BNuevo);
         jToolBar1.add(jSeparator1);
 
-        BAgregar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BAgregar.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         BAgregar.setText("AGREGAR");
         BAgregar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         BAgregar.setFocusable(false);
@@ -129,7 +131,7 @@ public class FEmpleados extends javax.swing.JFrame {
         jToolBar1.add(BAgregar);
         jToolBar1.add(jSeparator2);
 
-        BActualizar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BActualizar.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         BActualizar.setText("ACTUALIZAR");
         BActualizar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         BActualizar.setFocusable(false);
@@ -143,7 +145,7 @@ public class FEmpleados extends javax.swing.JFrame {
         jToolBar1.add(BActualizar);
         jToolBar1.add(jSeparator3);
 
-        BBorrar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BBorrar.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         BBorrar.setText("BORRAR");
         BBorrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         BBorrar.setFocusable(false);
@@ -162,7 +164,7 @@ public class FEmpleados extends javax.swing.JFrame {
         TFFiltro.setPreferredSize(new java.awt.Dimension(190, 35));
         jToolBar1.add(TFFiltro);
 
-        BFiltro.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        BFiltro.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         BFiltro.setText("FILTRAR");
         BFiltro.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         BFiltro.setFocusable(false);
@@ -174,6 +176,24 @@ public class FEmpleados extends javax.swing.JFrame {
             }
         });
         jToolBar1.add(BFiltro);
+
+        jSeparator5.setMaximumSize(new java.awt.Dimension(20, 32767));
+        jSeparator5.setMinimumSize(new java.awt.Dimension(20, 0));
+        jSeparator5.setPreferredSize(new java.awt.Dimension(20, 0));
+        jToolBar1.add(jSeparator5);
+
+        BVolver.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
+        BVolver.setText("VOLVER");
+        BVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BVolver.setFocusable(false);
+        BVolver.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BVolver.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BVolverActionPerformed(evt);
+            }
+        });
+        jToolBar1.add(BVolver);
 
         jPanel2.add(jToolBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 460, 866, 55));
 
@@ -429,9 +449,18 @@ public class FEmpleados extends javax.swing.JFrame {
 
     private void BFiltroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BFiltroActionPerformed
         String usuario = TFFiltro.getText().trim();
-        String nom_usr = "SELECT curp_emp, nombre_emp, sexo_emp, fecha_nac_emp, rol_emp, turno_emp, estado_emp, usr_emp FROM empleados WHERE usr_emp = '" + usuario + "'";
+        String nom_usr = "SELECT curp_emp, nombre_emp, sexo_emp, fecha_nac_emp, rol_emp, turno_emp, estado_emp, usr_emp "
+                + "FROM empleados "
+                + " usr_emp = '" + usuario + "'";
         cnx.entablar(nom_usr, TEmpleados);
     }//GEN-LAST:event_BFiltroActionPerformed
+
+    private void BVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BVolverActionPerformed
+        FGerente fg = new FGerente();
+        fg.setVisible(true);
+        cnx.desconectar();
+        this.dispose();
+    }//GEN-LAST:event_BVolverActionPerformed
 
     /**
      * @param args the command line arguments
@@ -474,6 +503,7 @@ public class FEmpleados extends javax.swing.JFrame {
     private javax.swing.JButton BBorrar;
     private javax.swing.JButton BFiltro;
     private javax.swing.JButton BNuevo;
+    private javax.swing.JButton BVolver;
     private javax.swing.JComboBox<String> CBEstado;
     private javax.swing.JComboBox<String> CBRol;
     private javax.swing.JComboBox<String> CBSexo;
@@ -503,6 +533,7 @@ public class FEmpleados extends javax.swing.JFrame {
     private javax.swing.JToolBar.Separator jSeparator2;
     private javax.swing.JToolBar.Separator jSeparator3;
     private javax.swing.JToolBar.Separator jSeparator4;
+    private javax.swing.JToolBar.Separator jSeparator5;
     private javax.swing.JToolBar jToolBar1;
     // End of variables declaration//GEN-END:variables
 }

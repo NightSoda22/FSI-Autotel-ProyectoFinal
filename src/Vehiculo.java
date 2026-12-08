@@ -1,3 +1,4 @@
+
 import java.sql.*;
 
 public class Vehiculo {
@@ -5,7 +6,7 @@ public class Vehiculo {
     static String todos = "SELECT matricula AS Matricula, propietario AS Dueño, marca_carro AS Marca, modelo_carro AS Modelo FROM vehiculos ORDER BY matricula";
 
     String matricula, dueño, marca, modelo;
-    
+
     public Vehiculo() {
 
     }
@@ -17,9 +18,7 @@ public class Vehiculo {
         this.modelo = modelo;
     }
 
-
-
-    public int insertar(Connection con){
+    public int insertar(Connection con) {
         int resultado = 0;
         try {
             String sql = "INSERT INTO vehiculos (matricula, propietario, marca_carro, modelo_carro) VALUES(?,?,?,?)";
@@ -31,12 +30,12 @@ public class Vehiculo {
             return ps.executeUpdate();
 
         } catch (Exception e) {
-            System.out.println("ERROR: "+e.getMessage());
+            System.out.println("ERROR: " + e.getMessage());
             return resultado;
         }
     }
 
-    public int borrar(Connection con){
+    public int borrar(Connection con) {
         int resultado = 0;
         try {
             String sql = "DELETE FROM vehiculos WHERE matricula = ?";
@@ -44,24 +43,24 @@ public class Vehiculo {
             ps.setString(1, matricula);
             return ps.executeUpdate();
         } catch (Exception e) {
-            System.out.println("ERROR: "+e.getMessage());
+            System.out.println("ERROR: " + e.getMessage());
             return resultado;
         }
     }
 
-    public int actualizar(Connection con){
+    public int actualizar(Connection con) {
         int resultado = 0;
         try {
             String sql = "UPDATE vehiculos SET propietario = ?, marca_carro = ?, modelo_carro = ? WHERE matricula = ?";
             PreparedStatement ps = con.prepareStatement(sql);
-            ps.setString(1, dueño);
-            ps.setString(2, marca);
-            ps.setString(3, modelo);
-            ps.setString(4, matricula);
+            ps.setString(1, dueño.trim());
+            ps.setString(2, marca.trim());
+            ps.setString(3, modelo.trim());
+            ps.setString(4, matricula.trim());
             return ps.executeUpdate();
 
         } catch (Exception e) {
-            System.out.println("ERROR: "+e.getMessage());
+            System.out.println("ERROR: " + e.getMessage());
             return resultado;
         }
     }

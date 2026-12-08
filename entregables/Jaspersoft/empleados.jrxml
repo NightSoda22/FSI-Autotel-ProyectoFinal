@@ -1,0 +1,184 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0-b478feaa9aab4375eba71de77b4ca138ad2f62aa  -->
+<jasperReport name="empleados" language="groovy" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="250163d3-aca4-4c64-88cc-c1be52d2289d">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="autotel"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value="ZW1wbGVhZG9zICwxNSwxNSw5NzA4MzI4OC02MjRmLTQ0NTEtYjFjMy03Zjg0MDU0YWE4ZDU7"/>
+	<parameter name="P_TURNO" class="java.lang.String"/>
+	<parameter name="P_ESTADO" class="java.lang.String"/>
+	<query language="sql"><![CDATA[SELECT 
+    curp_emp,
+    nombre_emp,
+    rol_emp,
+    turno_emp,
+    estado_emp
+FROM 
+    empleados
+WHERE 
+    turno_emp = $P{P_TURNO}
+    AND estado_emp = $P{P_ESTADO}
+ORDER BY 
+    nombre_emp ASC]]></query>
+	<field name="curp_emp" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="curp_emp"/>
+		<property name="com.jaspersoft.studio.field.label" value="curp_emp"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="empleados"/>
+	</field>
+	<field name="nombre_emp" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_emp"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_emp"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="empleados"/>
+	</field>
+	<field name="rol_emp" class="java.lang.String">
+		<description><![CDATA[Gerente, Empleado, Recepcionista]]></description>
+		<property name="com.jaspersoft.studio.field.name" value="rol_emp"/>
+		<property name="com.jaspersoft.studio.field.label" value="rol_emp"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="empleados"/>
+	</field>
+	<field name="turno_emp" class="java.lang.String">
+		<description><![CDATA[Matutino, vespertino]]></description>
+		<property name="com.jaspersoft.studio.field.name" value="turno_emp"/>
+		<property name="com.jaspersoft.studio.field.label" value="turno_emp"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="empleados"/>
+	</field>
+	<field name="estado_emp" class="java.lang.String">
+		<description><![CDATA[Activo, inactivo]]></description>
+		<property name="com.jaspersoft.studio.field.name" value="estado_emp"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado_emp"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="empleados"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="94" splitType="Stretch">
+		<element kind="staticText" uuid="cea9d0b8-9b87-4c47-8b91-662387753202" mode="Opaque" x="0" y="0" width="570" height="94" forecolor="#030303" backcolor="#97A982" fontName="Arial Black" fontSize="40.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[AUTOTEL - EMPLEADOS]]></text>
+		</element>
+	</title>
+	<pageHeader height="58" splitType="Stretch">
+		<element kind="staticText" uuid="65561463-1b13-4ae5-bf83-564105c0607a" x="80" y="10" width="400" height="40" fontName="Arial Black" fontSize="22.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[CONSULTA DE EMPLEADOS]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="61" splitType="Stretch">
+		<element kind="rectangle" uuid="b93dce0a-4677-45ce-8415-ffa450ac8894" mode="Opaque" x="0" y="0" width="574" height="60" backcolor="#97A982">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="c571444a-f2f7-4c8e-91ea-316b92c9d7b0" x="0" y="0" width="150" height="61" forecolor="#FFFFFF" fontName="Arial Black" fontSize="22.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[CURP]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e9493254-10ed-46e2-bb45-c7d5c06b997a"/>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="023eece0-4bd3-4ad0-9cf3-59e421c7011f" x="150" y="0" width="150" height="61" forecolor="#FFFFFF" fontName="Arial Black" fontSize="22.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[NOMBRE]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c577626e-eed4-459e-ac5d-cb5a96e5b25c"/>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="0a010017-2bdb-4dd1-a3ef-a6906181e54f" x="300" y="0" width="150" height="61" forecolor="#FFFFFF" fontName="Arial Black" fontSize="22.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[ROL]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="091902ae-78ac-4cc9-ac46-a2a63a2b442e"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="8efd6301-c9ed-4b60-943f-4ddc716c77bc" x="450" y="0" width="124" height="61" forecolor="#FFFFFF" fontName="Arial Black" fontSize="22.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[ESTADO]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="41c3793a-f9b4-4bfa-b2f5-e69a235d90aa"/>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="58" splitType="Stretch">
+			<element kind="textField" uuid="795d958e-03c7-4b39-9054-9d2e9fe0f80a" x="0" y="0" width="150" height="51" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{curp_emp}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e9493254-10ed-46e2-bb45-c7d5c06b997a"/>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="7223bd4b-6180-466f-b660-c1bab4a3bb09" x="150" y="0" width="150" height="51" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{nombre_emp}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c577626e-eed4-459e-ac5d-cb5a96e5b25c"/>
+				<box>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="2fbea0c7-ece1-45b6-9d8b-fe1e06aab4f1" x="300" y="0" width="150" height="50" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{rol_emp}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="091902ae-78ac-4cc9-ac46-a2a63a2b442e"/>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="b70f220e-d1d2-4943-8b2f-810092e3ece0" x="450" y="0" width="124" height="50" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{estado_emp}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="41c3793a-f9b4-4bfa-b2f5-e69a235d90aa"/>
+				<box>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="rectangle" uuid="f8cc7a3e-0678-48e9-9dbc-b83a78ca3bac" x="0" y="48" width="150" height="10" backcolor="#97A982">
+				<pen lineWidth="2.0"/>
+			</element>
+			<element kind="rectangle" uuid="d57206cd-eb2a-406d-aaf0-8def8a4c0e4c" x="150" y="48" width="150" height="10" backcolor="#97A982">
+				<pen lineWidth="2.0"/>
+			</element>
+			<element kind="rectangle" uuid="96b80fe0-c630-4f47-9306-2495e890544b" x="300" y="48" width="150" height="10" backcolor="#97A982">
+				<pen lineWidth="2.0"/>
+			</element>
+			<element kind="rectangle" uuid="ec9d5b9f-e4c9-44e4-ad8d-f398d72a4fe9" x="450" y="48" width="124" height="10" backcolor="#97A982">
+				<pen lineWidth="2.0"/>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="60" splitType="Stretch">
+		<element kind="staticText" uuid="be1d539d-a970-4d26-8221-0712666f24c1" x="310" y="10" width="220" height="50" fontName="Arial Black" fontSize="22.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[RESULTADOS ENCONTRADOS:]]></text>
+		</element>
+		<element kind="textField" uuid="25855f98-7da7-403e-80a0-b81b61ee2d59" x="540" y="10" width="40" height="50" fontName="Arial Black" fontSize="22.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[$V{REPORT_COUNT}]]></expression>
+		</element>
+	</columnFooter>
+	<pageFooter height="41" splitType="Stretch">
+		<element kind="staticText" uuid="b33bb7e0-df63-4fc6-a315-dd25f2ba2f00" x="154" y="10" width="250" height="30" fontName="Arial Black" fontSize="16.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Reporte elaborado el dia:]]></text>
+		</element>
+		<element kind="textField" uuid="d3faf47a-b9c7-4bad-b8c5-5cb956de31f5" x="390" y="10" width="220" height="30" fontName="Arial Black" fontSize="16.0" pattern="dd/MMMM/yyyy" bold="true" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>

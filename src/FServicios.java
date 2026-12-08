@@ -1,19 +1,20 @@
 
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 public class FServicios extends javax.swing.JFrame {
 
     Conexion2 cnx = new Conexion2();
     String todo = "SELECT * FROM vehiculos";
-    
+
     public FServicios() {
         initComponents();
         setTitle("AUTOTEL - REGISTRO DE SERVICIO");
         setLocationRelativeTo(this);
-        
+
         if (cnx.conectar("localhost", "autotel", "root", "") == 1) {
             cnx.entablar(todo, TVehiculo);
-            //TRecepcion.removeColumn(TRecepcion.getColumnModel().getColumn(0));
+            CBServicioActionPerformed(null);
         } else {
             JOptionPane.showMessageDialog(this, "No se pudo conectar");
             System.exit(0);
@@ -38,6 +39,7 @@ public class FServicios extends javax.swing.JFrame {
         TBuscar = new javax.swing.JTextField();
         jSeparator1 = new javax.swing.JToolBar.Separator();
         BBuscar = new javax.swing.JButton();
+        BTodo = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         TVehiculo = new javax.swing.JTable();
         PSeleccion1 = new javax.swing.JPanel();
@@ -54,6 +56,7 @@ public class FServicios extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         CBPago = new javax.swing.JComboBox<>();
         BAsignarServicio = new javax.swing.JButton();
+        BMenú = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -71,7 +74,7 @@ public class FServicios extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 557, Short.MAX_VALUE)
+                .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 637, Short.MAX_VALUE)
                 .addGap(23, 23, 23))
         );
         jPanel2Layout.setVerticalGroup(
@@ -82,17 +85,17 @@ public class FServicios extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 680, -1));
 
         PSeleccion.setBackground(new java.awt.Color(195, 218, 169));
-        PSeleccion.setLayout(new java.awt.GridLayout());
+        PSeleccion.setLayout(new java.awt.GridLayout(1, 0));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("SELECCIÓN DE VEHÍCULO");
         PSeleccion.add(jLabel1);
 
-        jPanel1.add(PSeleccion, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 600, 40));
+        jPanel1.add(PSeleccion, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 680, 40));
 
         jToolBar1.setRollover(true);
 
@@ -100,7 +103,7 @@ public class FServicios extends javax.swing.JFrame {
         TBuscar.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "BUSCAR MATRICULA O PROPIETARIO", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI Black", 1, 13))); // NOI18N
         TBuscar.setMaximumSize(new java.awt.Dimension(450, 200));
         TBuscar.setMinimumSize(new java.awt.Dimension(450, 200));
-        TBuscar.setPreferredSize(new java.awt.Dimension(450, 200));
+        TBuscar.setPreferredSize(new java.awt.Dimension(350, 200));
         jToolBar1.add(TBuscar);
         jToolBar1.add(jSeparator1);
 
@@ -112,9 +115,30 @@ public class FServicios extends javax.swing.JFrame {
         BBuscar.setMaximumSize(new java.awt.Dimension(150, 150));
         BBuscar.setPreferredSize(new java.awt.Dimension(150, 150));
         BBuscar.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BBuscarActionPerformed(evt);
+            }
+        });
         jToolBar1.add(BBuscar);
 
-        jPanel1.add(jToolBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 600, 50));
+        BTodo.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
+        BTodo.setText("TODO");
+        BTodo.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        BTodo.setFocusable(false);
+        BTodo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        BTodo.setMaximumSize(new java.awt.Dimension(150, 150));
+        BTodo.setMinimumSize(new java.awt.Dimension(150, 150));
+        BTodo.setPreferredSize(new java.awt.Dimension(150, 150));
+        BTodo.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        BTodo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BTodoActionPerformed(evt);
+            }
+        });
+        jToolBar1.add(BTodo);
+
+        jPanel1.add(jToolBar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 680, 50));
 
         TVehiculo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -127,12 +151,17 @@ public class FServicios extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        TVehiculo.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                TVehiculoMousePressed(evt);
+            }
+        });
         jScrollPane1.setViewportView(TVehiculo);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 580, 120));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 660, 130));
 
         PSeleccion1.setBackground(new java.awt.Color(195, 218, 169));
-        PSeleccion1.setLayout(new java.awt.GridLayout());
+        PSeleccion1.setLayout(new java.awt.GridLayout(1, 0));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -144,14 +173,14 @@ public class FServicios extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(195, 218, 169));
         jPanel3.setMaximumSize(new java.awt.Dimension(182, 18));
         jPanel3.setPreferredSize(new java.awt.Dimension(182, 18));
-        jPanel3.setLayout(new java.awt.GridLayout());
+        jPanel3.setLayout(new java.awt.GridLayout(1, 0));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("DATOS DEL SERVICIO");
         jPanel3.add(jLabel4);
 
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, 600, 30));
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, 680, 30));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
         jLabel5.setText("MATRÍCULA:");
@@ -159,11 +188,17 @@ public class FServicios extends javax.swing.JFrame {
         jLabel6.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
         jLabel6.setText("SERVICIO:");
 
-        CBServicio.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Enjuage", "Lavado", "Pulido", "Servicio Completo", " " }));
+        CBServicio.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Enjuague", "Lavado", "Pulido", "Servicio Completo" }));
+        CBServicio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CBServicioActionPerformed(evt);
+            }
+        });
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
         jLabel7.setText("PRECIO:");
 
+        LPrecio.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
         LPrecio.setForeground(new java.awt.Color(0, 153, 0));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI Black", 1, 13)); // NOI18N
@@ -172,6 +207,11 @@ public class FServicios extends javax.swing.JFrame {
         CBPago.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Efectivo", "Tarjeta de débito", "Tarjeta de crédito", "Transferencia", " " }));
 
         BAsignarServicio.setText("ASIGNAR SERVICIO");
+        BAsignarServicio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BAsignarServicioActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -189,38 +229,47 @@ public class FServicios extends javax.swing.JFrame {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addComponent(jLabel7)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(LPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(LPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addComponent(jLabel8)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(CBPago, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addComponent(CBPago, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(0, 90, Short.MAX_VALUE))
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(BAsignarServicio, javax.swing.GroupLayout.PREFERRED_SIZE, 568, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(BAsignarServicio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel7)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(LPrecio, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(TFMatricula, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(TFMatricula, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel5)
+                        .addComponent(jLabel7)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
                     .addComponent(CBServicio, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel8)
                     .addComponent(CBPago, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
                 .addComponent(BAsignarServicio, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 390, 580, 150));
+        jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 390, 670, 150));
+
+        BMenú.setText("VOLVER AL MENÚ");
+        BMenú.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BMenúActionPerformed(evt);
+            }
+        });
+        jPanel1.add(BMenú, new org.netbeans.lib.awtextra.AbsoluteConstraints(499, 555, 170, 30));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -230,11 +279,65 @@ public class FServicios extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 561, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 586, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 14, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void BBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BBuscarActionPerformed
+        String filtro = TBuscar.getText().trim();
+        String sql = "SELECT matricula, propietario, marca_carro, modelo_carro "
+                + "FROM vehiculos "
+                + "WHERE matricula LIKE '%" + filtro + "%' OR propietario LIKE '%" + filtro + "%'";
+        cnx.entablar(sql, TVehiculo);
+    }//GEN-LAST:event_BBuscarActionPerformed
+
+    private void BTodoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTodoActionPerformed
+        cnx.entablar(todo, TVehiculo);
+    }//GEN-LAST:event_BTodoActionPerformed
+
+    private void BAsignarServicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BAsignarServicioActionPerformed
+        String matricula = TFMatricula.getText().trim();
+        String servicio = CBServicio.getSelectedItem().toString();
+        String metodoPago = CBPago.getSelectedItem().toString();
+
+        try {
+            String idTipo = cnx.obtenerDato("SELECT idtipos_serv FROM tipos_servicio WHERE nombre_tipo_serv = '" + servicio + "'");
+            String sql = "INSERT INTO servicios (tipo_pago, estados, vehiculo_matricula, tipos_servicio_idtipos_serv) "
+                    + "VALUES ('" + metodoPago + "', 'Pendiente', '" + matricula + "', " + idTipo + ")";
+
+            cnx.con.createStatement().executeUpdate(sql);
+            JOptionPane.showMessageDialog(this, "Se registró correctamente.");
+            TFMatricula.setText("");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_BAsignarServicioActionPerformed
+
+    private void TVehiculoMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TVehiculoMousePressed
+        int ren = TVehiculo.getSelectedRow();
+        DefaultTableModel modelo = (DefaultTableModel) TVehiculo.getModel();
+
+        if (ren >= 0) {
+            TFMatricula.setText(modelo.getValueAt(ren, 0).toString());
+        }
+    }//GEN-LAST:event_TVehiculoMousePressed
+
+    private void CBServicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CBServicioActionPerformed
+        String servicio = CBServicio.getSelectedItem().toString();
+        String precio = cnx.obtenerDato("SELECT precio_tipo_serv FROM tipos_servicio WHERE nombre_tipo_serv = '" + servicio + "'");
+        LPrecio.setText("$" + precio);
+    }//GEN-LAST:event_CBServicioActionPerformed
+
+    private void BMenúActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BMenúActionPerformed
+        FMenu fm = new FMenu();
+        fm.setVisible(true);
+        cnx.desconectar();
+        this.dispose();
+    }//GEN-LAST:event_BMenúActionPerformed
 
     /**
      * @param args the command line arguments
@@ -274,6 +377,8 @@ public class FServicios extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BAsignarServicio;
     private javax.swing.JButton BBuscar;
+    private javax.swing.JButton BMenú;
+    private javax.swing.JButton BTodo;
     private javax.swing.JComboBox<String> CBPago;
     private javax.swing.JComboBox<String> CBServicio;
     private javax.swing.JLabel LPrecio;

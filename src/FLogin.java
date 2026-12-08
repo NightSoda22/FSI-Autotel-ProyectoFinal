@@ -78,6 +78,10 @@ public class FLogin extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
         jLabel4.setText("USUARIO:");
 
+        TFUsuario.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+
+        PFNip.setFont(new java.awt.Font("Tahoma", 0, 24)); // NOI18N
+
         BEntrar.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         BEntrar.setText("ENTRAR");
         BEntrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -90,6 +94,11 @@ public class FLogin extends javax.swing.JFrame {
         BSalir.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         BSalir.setText("SALIR");
         BSalir.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        BSalir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BSalirActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -166,12 +175,12 @@ public class FLogin extends javax.swing.JFrame {
                this.dispose();
                fg.setVisible(true);
                break;
-//           case "Empleado":
-//               FLavaCarros fl = new FLavaCarros();
-//               cnx.desconectar();
-//               this.dispose();
-//               fl.setVisible(true);
-//               break;
+           case "Empleado":
+               FLavaCarros fl = new FLavaCarros();
+               cnx.desconectar();
+               this.dispose();
+               fl.setVisible(true);
+               break;
             case "Recepcionista":
                FMenu fm = new FMenu();
                cnx.desconectar();
@@ -189,6 +198,10 @@ public class FLogin extends javax.swing.JFrame {
                
        }
     }//GEN-LAST:event_BEntrarActionPerformed
+
+    private void BSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BSalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_BSalirActionPerformed
 
     /**
      * @param args the command line arguments
