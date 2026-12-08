@@ -1,0 +1,291 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0-b478feaa9aab4375eba71de77b4ca138ad2f62aa  -->
+<jasperReport name="Reporte_Recepcion_AUTOTEL" language="java" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="9d40c071-58b7-4d90-8db2-06c8c53b731a">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="autotel"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="P_ESTADO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["listo"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_NUM_TURNO" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[0]]></defaultValueExpression>
+	</parameter>
+	<parameter name="P_TIPO_PAGO" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<query language="SQL"><![CDATA[SELECT num_turno, propietario, matricula, marca_carro, modelo_carro,
+       nombre_tipo_serv, precio_tipo_serv, tipo_pago, estados
+FROM recepcion
+WHERE estados = $P{P_ESTADO}
+  AND ($P{P_NUM_TURNO} = 0
+       OR num_turno = $P{P_NUM_TURNO})
+  AND ($P{P_TIPO_PAGO} = ''
+       OR tipo_pago = $P{P_TIPO_PAGO})
+ORDER BY num_turno]]></query>
+	<field name="num_turno" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="num_turno"/>
+		<property name="com.jaspersoft.studio.field.label" value="num_turno"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="servicios"/>
+	</field>
+	<field name="propietario" class="java.lang.String">
+		<description><![CDATA[Escribir aqui nombre del dueño del carro]]></description>
+		<property name="com.jaspersoft.studio.field.name" value="propietario"/>
+		<property name="com.jaspersoft.studio.field.label" value="propietario"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vehiculos"/>
+	</field>
+	<field name="matricula" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="matricula"/>
+		<property name="com.jaspersoft.studio.field.label" value="matricula"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vehiculos"/>
+	</field>
+	<field name="marca_carro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="marca_carro"/>
+		<property name="com.jaspersoft.studio.field.label" value="marca_carro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vehiculos"/>
+	</field>
+	<field name="modelo_carro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="modelo_carro"/>
+		<property name="com.jaspersoft.studio.field.label" value="modelo_carro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="vehiculos"/>
+	</field>
+	<field name="nombre_tipo_serv" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_tipo_serv"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_tipo_serv"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tipos_servicio"/>
+	</field>
+	<field name="precio_tipo_serv" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="precio_tipo_serv"/>
+		<property name="com.jaspersoft.studio.field.label" value="precio_tipo_serv"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tipos_servicio"/>
+	</field>
+	<field name="tipo_pago" class="java.lang.String">
+		<description><![CDATA[Efectivo, Tarjeta debito..credito, Transferencia]]></description>
+		<property name="com.jaspersoft.studio.field.name" value="tipo_pago"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo_pago"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="servicios"/>
+	</field>
+	<field name="estados" class="java.lang.String">
+		<description><![CDATA[pendiente, listo, pagado]]></description>
+		<property name="com.jaspersoft.studio.field.name" value="estados"/>
+		<property name="com.jaspersoft.studio.field.label" value="estados"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="servicios"/>
+	</field>
+	<variable name="TOTAL_SERVICIOS" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{num_turno}]]></expression>
+	</variable>
+	<variable name="TOTAL_PRECIOS" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{precio_tipo_serv}]]></expression>
+	</variable>
+	<title height="163">
+		<element kind="staticText" uuid="6e0412c0-a53d-4d6b-b0b1-89f1c3e45a2a" mode="Opaque" x="0" y="-6" width="752" height="70" backcolor="#97A982" fontName="Arial Black" fontSize="25.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[AUTOTEL - REPORTE DE RECEPCIÓN]]></text>
+		</element>
+		<element kind="staticText" uuid="e7a0b15c-3e9b-4e62-8a5f-bd7b7c7cba11" x="0" y="70" width="752" height="30" fontName="Arial Black" fontSize="18.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Servicios listos para cobro]]></text>
+		</element>
+		<element kind="textField" uuid="bce51f87-4b54-4c72-aeca-62ad7ec4b714" x="0" y="110" width="752" height="24" fontName="Arial Black" fontSize="13.0" bold="true" hTextAlign="Left">
+			<expression><![CDATA["Filtros: Estado = " + $P{P_ESTADO} + " | Turno = " + ($P{P_NUM_TURNO} == null ? "Todos" : $P{P_NUM_TURNO}.toString()) + " | Forma de pago = " + ($P{P_TIPO_PAGO} == null || $P{P_TIPO_PAGO}.trim().isEmpty() ? "Todas" : $P{P_TIPO_PAGO})]]></expression>
+		</element>
+		<element kind="textField" uuid="bce51f87-4b54-4c72-aeca-62ad7ec4b715" x="0" y="140" width="752" height="20" fontName="Arial Black" fontSize="12.0" hTextAlign="Right">
+			<expression><![CDATA["Fecha de impresión: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></expression>
+		</element>
+	</title>
+	<columnHeader height="28">
+		<element kind="staticText" uuid="a1b924dc-8978-4862-9716-b6d0ff4f2123" mode="Opaque" x="0" y="0" width="42" height="28" forecolor="#FFFFFF" backcolor="#97A982" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Turno]]></text>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="a08d766f-6abf-43a4-a43a-1e276822ec71" mode="Opaque" x="42" y="0" width="125" height="28" forecolor="#FFFFFF" backcolor="#97A982" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Propietario]]></text>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="587fa7be-b510-4e0a-acd9-2030e0d07fff" mode="Opaque" x="167" y="0" width="75" height="28" forecolor="#FFFFFF" backcolor="#97A982" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Matrícula]]></text>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="9fb332b2-00ad-4190-816f-b450fe6dc20d" mode="Opaque" x="242" y="0" width="85" height="28" forecolor="#FFFFFF" backcolor="#97A982" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Marca]]></text>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="c08140f5-6472-45f6-93f9-8610c4edad9d" mode="Opaque" x="327" y="0" width="75" height="28" forecolor="#FFFFFF" backcolor="#97A982" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Modelo]]></text>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="0268b6b3-edad-439d-8c3d-c7bc2e1bd772" mode="Opaque" x="402" y="0" width="105" height="28" forecolor="#FFFFFF" backcolor="#97A982" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Servicio]]></text>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="f6b6a144-5348-45cb-a4bc-b78a21dab332" mode="Opaque" x="507" y="0" width="70" height="28" forecolor="#FFFFFF" backcolor="#97A982" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Precio]]></text>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="e65dd9ef-7db3-4ca4-8e6b-82635294b8c0" mode="Opaque" x="577" y="0" width="105" height="28" forecolor="#FFFFFF" backcolor="#97A982" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Forma de pago]]></text>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="f6d71df8-fb4a-43fc-a81c-b350e035d98f" mode="Opaque" x="682" y="0" width="70" height="28" forecolor="#FFFFFF" backcolor="#97A982" fontSize="8.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Estado]]></text>
+			<box>
+				<pen lineWidth="2.0" lineColor="#030303"/>
+				<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+				<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#030303"/>
+			</box>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24">
+			<element kind="textField" uuid="9938e54f-ea44-4646-9d60-714908e3ac6c" x="0" y="0" width="42" height="24" fontSize="8.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{num_turno}]]></expression>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="8f4966c2-f0ad-4333-972a-0a523764002e" x="42" y="0" width="125" height="24" fontSize="8.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{propietario}]]></expression>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="2b3e8eb1-c6ab-466a-9df7-4912ea94166d" x="167" y="0" width="75" height="24" fontSize="8.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{matricula}]]></expression>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="db938254-4ba8-481c-90d7-b8fd9ecece4a" x="242" y="0" width="85" height="24" fontSize="8.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{marca_carro}]]></expression>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="93ce306e-3c9f-4144-adf6-9558a9da8c91" x="327" y="0" width="75" height="24" fontSize="8.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{modelo_carro}]]></expression>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="e08f3d1a-405f-414d-84ae-d95b7c1702bb" x="402" y="0" width="105" height="24" fontSize="8.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{nombre_tipo_serv}]]></expression>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="b02cb485-9c8e-4bd3-9eab-a078b52a7be9" x="507" y="0" width="70" height="24" fontSize="8.0" pattern="$ #,##0.00" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{precio_tipo_serv}]]></expression>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="3f4b11b7-39cf-4479-befd-a26a981137cf" x="577" y="0" width="105" height="24" fontSize="8.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{tipo_pago}]]></expression>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+			<element kind="textField" uuid="a847f523-7080-49b5-a852-9819133c2c4e" x="682" y="0" width="70" height="24" fontSize="8.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{estados}]]></expression>
+				<box>
+					<pen lineWidth="2.0"/>
+					<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+			</element>
+		</band>
+	</detail>
+	<summary height="42">
+		<element kind="staticText" uuid="13b5a129-9083-475f-b8ee-a6fbc01a6879" x="390" y="10" width="105" height="22" fontName="Arial Black" fontSize="9.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Total de servicios:]]></text>
+		</element>
+		<element kind="textField" uuid="c5122bb8-03e9-4281-a574-dbf236426e0a" x="500" y="10" width="45" height="22" fontName="Arial Black" fontSize="9.0" bold="true" vTextAlign="Middle">
+			<expression><![CDATA[$V{TOTAL_SERVICIOS}]]></expression>
+		</element>
+		<element kind="staticText" uuid="731b10e0-e636-4e75-b048-c4dd7dd01487" x="555" y="10" width="85" height="22" fontName="Arial Black" fontSize="9.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Importe total:]]></text>
+		</element>
+		<element kind="textField" uuid="5415f8ce-eb82-4052-bb61-ec20dfce678a" x="645" y="10" width="107" height="22" fontName="Arial Black" fontSize="9.0" pattern="$ #,##0.00" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[$V{TOTAL_PRECIOS} == null ? java.math.BigDecimal.ZERO : $V{TOTAL_PRECIOS}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

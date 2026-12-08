@@ -1,15 +1,17 @@
 <!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0-b478feaa9aab4375eba71de77b4ca138ad2f62aa  -->
 <jasperReport name="autotelVehiculos" language="java" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a9493811-80b7-4cce-94b2-413b73eec5c6">
-	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value="dmVoaWN1bG9zICwxNSwxNSwyNmE1MmMwYi1mYTQ1LTRlYmYtOTkxMC02OWVkZDM0NWUzNDE7"/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="autotel"/>
+	<parameter name="nombre_propietario" class="java.lang.String"/>
 	<query language="sql"><![CDATA[SELECT *
 FROM vehiculos
-WHERE propietario IN (
-    SELECT propietario
-    FROM vehiculos
-    GROUP BY propietario
-    HAVING COUNT(DISTINCT matricula) >= 2
-)
+WHERE propietario LIKE '%$P!{nombre_propietario}%'
+  AND propietario IN (
+      SELECT propietario
+      FROM vehiculos
+      GROUP BY propietario
+      HAVING COUNT(DISTINCT matricula) >= 2
+  )
 ORDER BY propietario]]></query>
 	<field name="matricula" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="matricula"/>

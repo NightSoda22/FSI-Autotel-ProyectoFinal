@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 08-12-2026 a las 00:30:21
+-- Tiempo de generación: 08-12-2026 a las 16:59:22
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.0.30
 
@@ -25,12 +25,6 @@ DELIMITER $$
 --
 -- Procedimientos
 --
-CREATE DEFINER=`root`@`localhost` PROCEDURE `actualizar_cliente` (IN `curp_del_cliente` VARCHAR(100), IN `nombre_del_cliente` VARCHAR(255), IN `sexo_del_cliente` VARCHAR(45), IN `telefono_del_cliente` VARCHAR(45))   UPDATE cliente
-SET nombre_client = nombre_del_cliente,
-    sexo_client = sexo_del_cliente,
-    telefono = telefono_del_cliente
-WHERE curp_client = curp_del_cliente$$
-
 CREATE DEFINER=`root`@`localhost` PROCEDURE `actualizar_empleado` (IN `curp_del_empleado` VARCHAR(100), IN `nombre_del_empleado` VARCHAR(255), IN `sexo_del_empleado` VARCHAR(45), IN `fecha_nacimiento_del_empleado` DATE, IN `rol_del_empleado` VARCHAR(45), IN `turno_del_empleado` VARCHAR(45), IN `estado_del_empleado` VARCHAR(45), IN `usuario_del_empleado` VARCHAR(12), IN `nip_del_empleado` VARCHAR(4), IN `foto_del_empleado` LONGBLOB, OUT `estado` INT, OUT `mensaje` VARCHAR(255))   BEGIN
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
@@ -109,21 +103,6 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `actualizar_vehiculo` (IN `matricula
     END IF;
 END$$
 
-CREATE DEFINER=`root`@`localhost` PROCEDURE `consultar_clientes` ()   SELECT * FROM cliente$$
-
-CREATE DEFINER=`root`@`localhost` PROCEDURE `consultar_empleados` ()   SELECT * FROM empleados$$
-
-CREATE DEFINER=`root`@`localhost` PROCEDURE `consultar_jornadas` ()   SELECT * FROM jornadas$$
-
-CREATE DEFINER=`root`@`localhost` PROCEDURE `consultar_servicios` ()   SELECT * FROM servicios$$
-
-CREATE DEFINER=`root`@`localhost` PROCEDURE `consultar_tipos_servicio` ()   SELECT * FROM tipos_servicio$$
-
-CREATE DEFINER=`root`@`localhost` PROCEDURE `consultar_vehiculos` ()   SELECT * FROM vehiculo$$
-
-CREATE DEFINER=`root`@`localhost` PROCEDURE `eliminar_cliente` (IN `curp_del_cliente` VARCHAR(100))   DELETE FROM cliente
-WHERE curp_client = curp_del_cliente$$
-
 CREATE DEFINER=`root`@`localhost` PROCEDURE `eliminar_empleado` (IN `curp_del_empleado` VARCHAR(100), OUT `estado` INT, OUT `mensaje` VARCHAR(255))   BEGIN
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
@@ -163,9 +142,6 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `eliminar_vehiculo` (IN `matricula_d
         SET mensaje = 'Vehículo eliminado correctamente.';
     END IF;
 END$$
-
-CREATE DEFINER=`root`@`localhost` PROCEDURE `insertar_cliente` (IN `curp_del_cliente` VARCHAR(100), IN `nombre_del_cliente` VARCHAR(255), IN `sexo_del_cliente` VARCHAR(45), IN `telefono_del_cliente` VARCHAR(45))   INSERT INTO cliente (curp_client, nombre_client, sexo_client, telefono)
-VALUES (curp_del_cliente, nombre_del_cliente, sexo_del_cliente, telefono_del_cliente)$$
 
 CREATE DEFINER=`root`@`localhost` PROCEDURE `insertar_empleado` (IN `curp_del_empleado` VARCHAR(100), IN `nombre_del_empleado` VARCHAR(255), IN `sexo_del_empleado` VARCHAR(45), IN `fecha_nacimiento_del_empleado` DATE, IN `rol_del_empleado` VARCHAR(45), IN `turno_del_empleado` VARCHAR(45), IN `estado_del_empleado` VARCHAR(45), IN `usuario_del_empleado` VARCHAR(12), IN `nip_del_empleado` VARCHAR(4), IN `foto_del_empleado` LONGBLOB, OUT `estado` INT, OUT `mensaje` VARCHAR(255))   BEGIN
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
@@ -359,7 +335,7 @@ CREATE TABLE `servicios` (
 --
 
 INSERT INTO `servicios` (`num_turno`, `tiempo_serv`, `tipo_pago`, `estados`, `vehiculo_matricula`, `tipos_servicio_idtipos_serv`) VALUES
-(1, 3500, 'Efectivo', 'listo', 'JKT-4821', 2),
+(1, 3500, 'Efectivo', 'pendiente', 'JKT-4821', 2),
 (2, 1200, 'Efectivo', 'pagado', 'JPL-7305', 1),
 (3, 14500, 'Tarjeta crédito', 'pagado', 'JRN-1596', 4),
 (4, 11000, 'Transferencia', 'listo', 'JMV-6042', 3),
@@ -483,7 +459,7 @@ CREATE TABLE `vista_lavacarros` (
 --
 DROP TABLE IF EXISTS `ingresos`;
 
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `ingresos`  AS SELECT `jornadas`.`fecha_jornada` AS `fecha_jornada`, `empleados`.`nombre_emp` AS `nombre_emp`, `vehiculos`.`matricula` AS `matricula`, `vehiculos`.`marca_carro` AS `marca_carro`, `vehiculos`.`modelo_carro` AS `modelo_carro`, `tipos_servicio`.`nombre_tipo_serv` AS `nombre_tipo_serv`, `tipos_servicio`.`precio_tipo_serv` AS `precio_tipo_serv`, `servicios`.`tipo_pago` AS `tipo_pago`, `servicios`.`estados` AS `estados` FROM ((((`jornadas` join `empleados` on(`jornadas`.`empleados_curp_emp` = `empleados`.`curp_emp`)) join `servicios` on(`jornadas`.`servicios_num_turno` = `servicios`.`num_turno`)) join `tipos_servicio` on(`servicios`.`tipos_servicio_idtipos_serv` = `tipos_servicio`.`idtipos_serv`)) join `vehiculos` on(`servicios`.`vehiculo_matricula` = `vehiculos`.`matricula`)) ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `ingresos`  AS SELECT `jornadas`.`fecha_jornada` AS `fecha_jornada`, `empleados`.`nombre_emp` AS `nombre_emp`, `vehiculos`.`matricula` AS `matricula`, `vehiculos`.`marca_carro` AS `marca_carro`, `vehiculos`.`modelo_carro` AS `modelo_carro`, `tipos_servicio`.`nombre_tipo_serv` AS `nombre_tipo_serv`, `tipos_servicio`.`precio_tipo_serv` AS `precio_tipo_serv`, `servicios`.`tipo_pago` AS `tipo_pago`, `servicios`.`estados` AS `estados` FROM ((((`jornadas` join `empleados` on(`jornadas`.`empleados_curp_emp` = `empleados`.`curp_emp`)) join `servicios` on(`jornadas`.`servicios_num_turno` = `servicios`.`num_turno`)) join `tipos_servicio` on(`servicios`.`tipos_servicio_idtipos_serv` = `tipos_servicio`.`idtipos_serv`)) join `vehiculos` on(`servicios`.`vehiculo_matricula` = `vehiculos`.`matricula`)) WHERE `servicios`.`estados` = 'pagado' ;
 
 -- --------------------------------------------------------
 
